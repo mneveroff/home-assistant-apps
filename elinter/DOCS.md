@@ -20,3 +20,10 @@ No cloud relay is enabled in app mode.
 If diagnostics are needed, a positive retention period enables sensitive recordings under `/data/telemetry/frames`.
 Returning to zero stops recording and rotation and leaves existing files untouched.
 Treat app backups as private.
+
+## Monitoring
+
+The reader publishes separate [MQTT availability and UTC receipt times](https://github.com/mneveroff/elinter-local#monitoring-the-feed) for measurements and settings.
+Use the diagnostic timestamp sensors or subscribe directly.
+After reconnecting, wait for the next report on each stream.
+Configure alerts outside the app.

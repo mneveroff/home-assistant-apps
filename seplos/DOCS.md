@@ -20,3 +20,9 @@ A silent bus cannot be discovered.
 Auto starts over on restart, so compare the reporting count with the physical stack.
 A fixed count makes absent packs visible even at startup.
 Use one reader per adapter and one Seplos stack per broker.
+
+## Monitoring
+
+Check [the reporting count, availability and UTC block timestamps](https://github.com/mneveroff/seplos-v3-passive-mqtt#monitoring-the-feed) using MQTT or Home Assistant.
+The optional timestamp entities are disabled by default.
+Set the expected count in your monitoring system, including when automatic discovery is enabled.

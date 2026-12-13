@@ -4,6 +4,7 @@ A minimal loopback MQTT peer accepts the reader's CONNECT/SUBSCRIBE/PUBLISH
 packets. All logger and battery data are synthetic. See README for invocation.
 """
 import json
+from datetime import datetime, timezone
 import os
 from pathlib import Path
 import pty
@@ -67,10 +68,19 @@ def report(address):
     return data
 
 
+def check_timestamp(value):
+    stamp = datetime.fromisoformat(value)
+    assert stamp.tzinfo == timezone.utc
+    assert 0 <= time.time() - stamp.timestamp() < 15
+
+
 def check_battery(peer, master):
     peer.wait("seplos/status", b"online")
     os.write(master, report(1) + report(3))
-    assert json.loads(peer.wait("seplos/stack/state"))["packs_reporting"] == 2
+    stack = json.loads(peer.wait("seplos/stack/state"))
+    assert stack["packs_reporting"] == 2
+    check_timestamp(stack["oldest_block_at"])
+    check_timestamp(json.loads(peer.wait("seplos/pack3/state"))["oldest_block_at"])
     peer.wait("homeassistant/sensor/seplos_pack3/soc/config")
     assert not any("seplos_pack2/" in topic for topic in peer.messages)
     peer.wait("seplos/pack3/availability", b"online")
@@ -80,6 +90,8 @@ def check_battery(peer, master):
 
 def check_logger(peer):
     peer.wait("sunsynk/status", b"online")
+    assert peer.messages["sunsynk/realtime/availability"] == b"offline"
+    assert peer.messages["sunsynk/settings/availability"] == b"offline"
     with socket.create_connection(("127.0.0.1", 51100), timeout=5) as logger:
         packet = bytearray(310)
         packet[:5] = bytes.fromhex("a50e010902")
@@ -88,7 +100,11 @@ def check_logger(peer):
         packet[37:43] = bytes([28, 7, 19, 16, 10, 9])
         packet[257] = 62
         logger.sendall(packet)
-        assert json.loads(peer.wait("sunsynk/realtime/state"))["battery_soc"] == 62
+        state = json.loads(peer.wait("sunsynk/realtime/state"))
+        assert state["battery_soc"] == 62
+        check_timestamp(state["received_at"])
+        peer.wait("sunsynk/realtime/availability", b"online")
+        assert peer.messages["sunsynk/settings/availability"] == b"offline"
         assert logger.recv(200)
         assert not Path("/data/telemetry").exists()
 
