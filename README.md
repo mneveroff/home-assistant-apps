@@ -52,8 +52,7 @@ python3 sync.py --check
 python3 -m unittest discover -v  # needs PyYAML
 ```
 
-The [workflow template](ci/images.yml) is ready to install as `.github/workflows/images.yml` with GitHub workflow permission.
-It builds for ARM64 and AMD64 on manual dispatch or a matching version tag such as `v0.1.0`.
+The [image workflow](.github/workflows/images.yml) builds for ARM64 and AMD64 on manual dispatch or a matching version tag such as `v0.1.0`.
 Both config versions must match the tag.
 The workflow keeps OCI archives as private Actions artifacts for seven days without pushing to a registry.
 

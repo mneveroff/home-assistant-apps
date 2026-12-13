@@ -10,9 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
+      fail-fast: false
       matrix:
         app: [seplos, elinter]
     env:
+      DOCKER_BUILD_RECORD_UPLOAD: "false"
       APP: ${{ matrix.app }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -45,6 +47,8 @@ jobs:
           platforms: linux/amd64,linux/arm64
           tags: mneveroff/${{ matrix.app }}:${{ steps.version.outputs.value }}
           outputs: type=oci,dest=/tmp/${{ matrix.app }}.tar
+      - name: Verify the OCI archive contains both Linux platforms
+        run: python3 ci/check_image.py "/tmp/$APP.tar"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.app }}-${{ steps.version.outputs.value }}-amd64-arm64
