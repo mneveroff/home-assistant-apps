@@ -1,0 +1,28 @@
+name: E-Linter Local
+version: "0.1.0"
+slug: elinter_local
+description: Receive E-Linter logger reports locally and publish inverter sensors over MQTT.
+url: https://github.com/mneveroff/elinter-local
+arch: [aarch64, amd64]
+startup: application
+boot: manual
+services: [mqtt:want]
+ports:
+  51100/tcp: 51100
+ports_description:
+  51100/tcp: Local E-Linter logger connection
+options:
+  time_zone: Europe/London
+  inverter_model: Sunsynk hybrid
+  keep_days: 0
+  stale_after: 900
+  mqtt_port: 1883
+schema:
+  time_zone: str
+  inverter_model: str
+  keep_days: int(0,90)
+  stale_after: int(60,86400)
+  mqtt_host: str?
+  mqtt_port: port
+  mqtt_user: str?
+  mqtt_password: password?

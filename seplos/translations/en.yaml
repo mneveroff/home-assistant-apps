@@ -1,0 +1,22 @@
+configuration:
+  device:
+    name: Battery USB adapter
+    description: Choose the RS485 cable connected to the stack. Prefer a stable by-id path.
+  packs:
+    name: Number of battery packs
+    description: Auto listens for complete reports. Choose a count to expect consecutive addresses starting at 1.
+  pack_model:
+    name: Battery model
+  publish_interval:
+    name: Update interval (seconds)
+  stale_after:
+    name: Mark unavailable after (seconds)
+  mqtt_host:
+    name: External MQTT broker
+    description: Leave blank to use the broker registered with Supervisor.
+  mqtt_port:
+    name: External MQTT port
+  mqtt_user:
+    name: External MQTT username
+  mqtt_password:
+    name: External MQTT password

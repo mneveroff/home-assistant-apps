@@ -1,0 +1,22 @@
+# Seplos V3 Passive MQTT
+
+A USB-to-RS485 cable was supplied with the four Fogstar packs used for testing.
+One spare RS485 link port was enough to read the whole stack.
+See the [hardware and compatibility guide](https://github.com/mneveroff/seplos-v3-passive-mqtt#hardware) before connecting a cable.
+
+1. Select the serial adapter connected to the battery stack, preferably by its stable by-id path.
+   The selector lists serial devices, including adapters used for other purposes.
+   Leave any Zigbee, Z-Wave or inverter adapters alone.
+2. Choose **auto** to discover reporting addresses or a count from 1 to 16 to expect consecutive addresses starting at 1.
+   The model name is a display label.
+3. Keep the default 10-second update interval and 60-second stale timeout initially.
+   Leave the external broker host blank for Supervisor MQTT.
+4. Start the app and check the logs for a connection and the detected addresses.
+   Under **Settings → Devices & services → MQTT**, look for **Battery** and **Battery pack N**.
+
+The reader only opens the selected port and never transmits.
+Discovery requires fresh, checksum-valid reports for all three blocks from each pack.
+A silent bus cannot be discovered.
+Auto starts over on restart, so compare the reporting count with the physical stack.
+A fixed count makes absent packs visible even at startup.
+Use one reader per adapter and one Seplos stack per broker.
