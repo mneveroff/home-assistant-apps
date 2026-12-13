@@ -1,0 +1,123 @@
+"""Exercise one image inside Docker with --network none and no host devices.
+
+A minimal loopback MQTT peer accepts the reader's CONNECT/SUBSCRIBE/PUBLISH
+packets. All logger and battery data are synthetic. See README for invocation.
+"""
+import json
+import os
+from pathlib import Path
+import pty
+import select
+import socket
+import subprocess
+import sys
+import time
+
+
+class MQTT:
+    def __init__(self, listener):
+        self.client, _ = listener.accept()
+        self.client.settimeout(8)
+        self.stream = self.client.makefile("rb")
+        self.messages = {}
+
+    def receive(self):
+        header = self.stream.read(1)[0]
+        length = 0
+        for shift in range(0, 28, 7):
+            byte = self.stream.read(1)[0]
+            length += (byte & 127) << shift
+            if byte < 128:
+                break
+        payload = self.stream.read(length)
+        kind = header >> 4
+        if kind == 1:  # CONNECT
+            self.client.sendall(bytes.fromhex("20020000"))
+        elif kind == 8:  # SUBSCRIBE
+            self.client.sendall(bytes.fromhex("9003") + payload[:2] + b"\0")
+        elif kind == 3:  # PUBLISH
+            end = int.from_bytes(payload[:2], "big") + 2
+            topic = payload[2:end].decode()
+            if header & 2:  # PUBACK for QoS 1
+                self.client.sendall(bytes.fromhex("4002") + payload[end:end + 2])
+                end += 2
+            self.messages[topic] = payload[end:]
+        else:
+            raise AssertionError(f"Unexpected packet {kind}")
+
+    def wait(self, topic, expected=None):
+        deadline = time.monotonic() + 15
+        while topic not in self.messages or (expected is not None and self.messages[topic] != expected):
+            if time.monotonic() >= deadline:
+                raise TimeoutError(topic)
+            self.receive()
+        return self.messages[topic]
+
+
+def report(address):
+    data = bytearray()
+    for function, length in [(4, 36), (4, 52), (1, 18)]:
+        block = bytes([address, function, length]) + bytes(length)
+        crc = 65535
+        for byte in block:
+            crc ^= byte
+            for _ in range(8):
+                crc = (crc >> 1) ^ 0xa001 if crc & 1 else crc >> 1
+        data += block + crc.to_bytes(2, "little")
+    return data
+
+
+def check_battery(peer, master):
+    peer.wait("seplos/status", b"online")
+    os.write(master, report(1) + report(3))
+    assert json.loads(peer.wait("seplos/stack/state"))["packs_reporting"] == 2
+    peer.wait("homeassistant/sensor/seplos_pack3/soc/config")
+    assert not any("seplos_pack2/" in topic for topic in peer.messages)
+    peer.wait("seplos/pack3/availability", b"online")
+    peer.wait("seplos/pack3/availability", b"offline")
+    assert not select.select([master], [], [], 0)[0], "Unexpected serial output"
+
+
+def check_logger(peer):
+    peer.wait("sunsynk/status", b"online")
+    with socket.create_connection(("127.0.0.1", 51100), timeout=5) as logger:
+        packet = bytearray(310)
+        packet[:5] = bytes.fromhex("a50e010902")
+        packet[9:11] = bytes.fromhex("012b")
+        packet[11:21] = b"0000000001"
+        packet[37:43] = bytes([28, 7, 19, 16, 10, 9])
+        packet[257] = 62
+        logger.sendall(packet)
+        assert json.loads(peer.wait("sunsynk/realtime/state"))["battery_soc"] == 62
+        assert logger.recv(200)
+        assert not Path("/data/telemetry").exists()
+
+
+def main(app):
+    script = {"seplos": "seplos_mqtt.py", "elinter": "elinter_local.py"}[app]
+    master, slave = pty.openpty()
+    os.fchmod(slave, 0o660)
+    options = dict(mqtt_host="127.0.0.1", mqtt_port=1883, stale_after=5 if app == "seplos" else 900,
+                   device=os.ttyname(slave), packs="auto", pack_model="Demo", publish_interval=1,
+                   time_zone="Europe/London", keep_days=0, inverter_model="Demo")
+    Path("/data").mkdir()
+    Path("/data/options.json").write_text(json.dumps(options))
+    with socket.create_server(("127.0.0.1", 1883)) as listener:
+        listener.settimeout(8)
+        env = {"PATH": os.environ["PATH"], "SUPERVISOR_TOKEN": "TEST"}
+        proc = subprocess.Popen([sys.executable, "/app/launch.py", script], env=env)
+        try:
+            peer = MQTT(listener)
+            assert os.stat(f"/proc/{proc.pid}").st_uid == 65534
+            if app == "seplos":
+                check_battery(peer, master)
+            else:
+                check_logger(peer)
+        finally:
+            proc.terminate()
+            proc.wait(timeout=5)
+    print(app, "OK")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
