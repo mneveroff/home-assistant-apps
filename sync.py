@@ -36,8 +36,24 @@ def export(app, repo, files, check):
             path.write_bytes(content)
 
 
+def export_ble(check):
+    # Reuse the same discovery IDs, units and payload decoder as the wired app.
+    folder = ROOT / "seplos_ble"
+    for name, repo in [("seplos_ble.py", "seplos-v3-ble"), ("LICENSE", "seplos-v3-ble"),
+                       ("seplos_mqtt.py", "seplos-v3-passive-mqtt"), ("launch.py", None)]:
+        data = (subprocess.check_output(["git", "-C", ROOT.parent / repo, "show", "HEAD:" + name])
+                if repo else (ROOT / name).read_bytes())
+        path = folder / name
+        if check:
+            if not path.exists() or path.read_bytes() != data:
+                raise SystemExit(f"Out of sync: {path}")
+        else:
+            path.write_bytes(data)
+
+
 if __name__ == "__main__":
     if sys.argv[1:] not in [[], ["--check"]]:
         raise SystemExit("Usage: python3 sync.py [--check]")
     for app, (repo, files) in APPS.items():
         export(app, repo, files, "--check" in sys.argv)
+    export_ble("--check" in sys.argv)

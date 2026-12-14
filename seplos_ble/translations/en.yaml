@@ -1,0 +1,25 @@
+configuration:
+  device_name:
+    name: Bluetooth device name
+    description: Enter the exact advertised name shown in the Seplos app. This may contain the serial number. Disconnect the phone first.
+  mode:
+    name: Publishing mode
+    description: Shadow publishes only to seplos_ble_shadow without discovery. Primary takes over the existing Seplos entities. Stop the USB publisher before enabling primary.
+  packs:
+    name: Expected battery packs
+    description: Auto learns the count on first success. Select a fixed count before switching to primary.
+  pack_model:
+    name: Battery model
+  publish_interval:
+    name: Update interval (seconds)
+  stale_after:
+    name: Mark unavailable after (seconds)
+  mqtt_host:
+    name: External MQTT broker
+    description: Leave blank to use the broker registered with Supervisor.
+  mqtt_port:
+    name: External MQTT port
+  mqtt_user:
+    name: External MQTT username
+  mqtt_password:
+    name: External MQTT password

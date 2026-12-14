@@ -40,6 +40,12 @@ def settings(options, script):
             raise SystemExit("The update interval must be shorter than the stale timeout.")
         env.update(SERIAL=options["device"], PACKS=str(options["packs"]),
                    PACK_MODEL=options["pack_model"], PUBLISH_INTERVAL=str(options["publish_interval"]))
+    elif script == "bridge.py":
+        target = (options.get("device_name") or "").strip()
+        if not target:
+            raise SystemExit("Enter the exact Bluetooth device name.")
+        env.update(SEPLOS_NAME=target, MODE=options["mode"], PACKS=str(options["packs"]),
+                   PACK_MODEL=options["pack_model"], PUBLISH_INTERVAL=str(options["publish_interval"]))
     elif script == "elinter_local.py":
         try:
             ZoneInfo(options["time_zone"])
@@ -63,7 +69,7 @@ def main(script):
             if not stat.S_ISCHR(device.st_mode):
                 raise SystemExit("Select a serial device.")
             gid = device.st_gid
-        elif int(env["KEEP_DAYS"]) > 0:
+        elif int(env.get("KEEP_DAYS", "0")) > 0:
             directory = Path(env["DATA_DIR"])
             directory.mkdir(mode=0o700, exist_ok=True)
             os.chown(directory, 65534, gid, follow_symlinks=False)

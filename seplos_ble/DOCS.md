@@ -1,0 +1,38 @@
+# Seplos V3 Bluetooth MQTT
+
+One local Bluetooth adapter can monitor a stack without a USB cable.
+Tested with a four-pack Fogstar Energy Stackable 5.12 kWh installation.
+This app uses the host BlueZ service through D-Bus. Remote Bluetooth proxies are unsupported.
+Only Modbus read requests are sent to the BMS. There are no battery control entities.
+
+## First run
+
+1. Enable the MQTT integration and start a broker. Install this app and leave automatic start off.
+2. Identify the master in the Seplos phone app. Disconnect the phone. Enter the exact Bluetooth name in Configuration. It can contain a serial number. Keep it out of screenshots and backups shared with others.
+3. Leave **Publishing mode** on **shadow**. Select the known pack count or use auto for discovery. Set the battery model, a 15 second update interval and a 90 second stale timeout. The mode, name and MQTT settings apply on restart.
+4. Leave external broker settings empty for Supervisor discovery. Only use a trusted local network for unencrypted MQTT.
+5. Start and check Logs for consecutive fresh reports. In MQTT, listen to `seplos_ble_shadow/#`. Shadow sends non-retained state and availability without Home Assistant discovery. Existing USB entities continue to use their original source.
+
+The app holds one BLE connection. Stop it before using the phone app or another Bluetooth diagnostic tool.
+Automatic detection learns the first complete pack count per run. A fixed count prevents a missing pack being accepted at startup.
+The reader retries a failed connection with increasing delays of 3–30 seconds. A new connection can take additional time for discovery.
+A missing block invalidates the entire sample. The global status goes offline after the timeout or on broker reconnect until fresh data arrives.
+Monitor both status and the age of stack/state oldest_block_at. Shadow subscribers must use their own timeout if no new messages arrive.
+
+## Take over an existing USB feed
+
+Use one primary publisher per broker. Primary mode writes retained `seplos/#` and Home Assistant discovery topics with the USB reader's device and entity identifiers.
+The app does not stop other publishers. Stop the previous publisher and disable any automatic restart or replug hooks before changing to primary.
+Use the same MQTT broker, select a fixed pack count, save and restart.
+Confirm fresh reports, pack count, availability and existing history before enabling start on boot.
+On a new installation, primary creates the stack and pack devices in the MQTT integration.
+
+The stack state includes a nested `bms` object with the master's measured values, recommended currents and masks.
+Pack states include cell voltages, temperatures, switch states, alarms and Seplos balancing flags.
+These flags cannot establish whether a separate JK balancer is transferring energy.
+
+## Rollback
+
+Stop the Bluetooth app before restarting USB. Restore the USB restart policy and check fresh, complete reports.
+Return the Bluetooth app to shadow before starting it again alongside USB.
+There is no need to delete devices or history.

@@ -56,3 +56,17 @@ class LaunchTests(unittest.TestCase):
     def test_bad_time_zone(self):
         with self.assertRaises(SystemExit):
             launch.settings(dict(defaults("elinter"), time_zone="invalid", mqtt_host="broker"), "elinter_local.py")
+
+class BluetoothTests(unittest.TestCase):
+    def test_shadow_default(self):
+        options = dict(defaults("seplos_ble"), device_name=" demo ", mqtt_host="broker")
+        env = launch.settings(options, "bridge.py")
+        self.assertEqual(env["MODE"], "shadow")
+        self.assertEqual(env["SEPLOS_NAME"], "demo")
+        self.assertNotIn("SERIAL", env)
+        self.assertNotIn("SUPERVISOR_TOKEN", env)
+
+    def test_missing_name(self):
+        options = dict(defaults("seplos_ble"), mqtt_host="broker")
+        with self.assertRaises(SystemExit):
+            launch.settings(options, "bridge.py")

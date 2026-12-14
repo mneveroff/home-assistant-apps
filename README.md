@@ -1,11 +1,12 @@
 # Home Assistant Energy Apps
 
-One repository packages two independent MQTT services.
+One repository packages three MQTT apps.
 Each directory builds a single image that can run under Home Assistant Supervisor or Docker Compose.
 
 | App | Input | Home Assistant devices |
 | --- | --- | --- |
 | [Seplos V3 Passive MQTT](seplos/DOCS.md) | One USB-to-RS485 cable on the pack link | Stack and individual reporting packs |
+| [Seplos V3 Bluetooth MQTT](seplos_ble/DOCS.md) | Local Bluetooth adapter | Shadow comparison or existing Seplos stack and packs |
 | [E-Linter Local](elinter/DOCS.md) | E-Linter logger on local TCP 51100 | Inverter and battery readings |
 
 ## Try a local app
@@ -29,15 +30,17 @@ Open the selected app directory, copy `.env.example` to a private `.env`, and fo
 The included Compose files set the non-root user explicitly.
 Keep the same MQTT broker when switching between installation methods to preserve discovery IDs.
 
-**Run one producer per feed.**
+**Run one primary producer per feed.**
+The Bluetooth app defaults to shadow with separate non-retained topics and no discovery.
+It can run beside the USB reader in that mode.
 Stop the old reader before handing over a USB cable or redirecting a logger.
-Two instances of the same service share a client ID and retained topics on the same broker.
+USB and primary Bluetooth share retained topics and discovery IDs even though their MQTT client IDs differ.
 For parallel tests use a separate broker and simulated inputs.
 
 ## Maintain the packages
 
-The canonical readers live in [seplos-v3-passive-mqtt](https://github.com/mneveroff/seplos-v3-passive-mqtt) and [elinter-local](https://github.com/mneveroff/elinter-local).
-Keep the three checkouts side by side.
+The canonical readers live in [seplos-v3-passive-mqtt](https://github.com/mneveroff/seplos-v3-passive-mqtt), [seplos-v3-ble](https://github.com/mneveroff/seplos-v3-ble) and [elinter-local](https://github.com/mneveroff/elinter-local).
+Keep the four checkouts side by side.
 Change reader code and run reader tests upstream, then commit the change there.
 Edit the common launcher at the root of this repository.
 Each app owns its own config, translations and guide.
@@ -53,17 +56,18 @@ python3 -m unittest discover -v  # needs PyYAML
 ```
 
 The [image workflow](.github/workflows/images.yml) builds for ARM64 and AMD64 on manual dispatch or a matching version tag such as `v0.1.1`.
-Both config versions must match the tag.
+All config versions must match the tag.
 The workflow keeps OCI archives as private Actions artifacts for seven days without pushing to a registry.
 
 To check the full path from synthetic reports to MQTT, run this from the repository root.
 The tests use an isolated loopback broker and a pseudo-terminal without mounting any host devices or data.
 
 ```sh
-for app in seplos elinter; do
+for app in seplos elinter seplos_ble; do
   docker build -t "test-$app" "$app"
   docker run --rm -i --network none "test-$app" python3 - "$app" < ci/smoke.py
 done
+docker run --rm -i --network none test-seplos_ble python3 - < ci/check_ble.py
 ```
 
 ## Support my work

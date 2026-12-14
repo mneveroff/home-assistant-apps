@@ -1,0 +1,29 @@
+name: Seplos V3 Bluetooth MQTT
+slug: seplos_v3_ble
+version: "0.1.1"
+description: Read a Seplos V3 stack through local Bluetooth and compare it with USB or publish to Home Assistant.
+url: https://github.com/mneveroff/seplos-v3-ble
+arch: [aarch64, amd64]
+startup: application
+boot: manual
+host_dbus: true
+services: [mqtt:want]
+options:
+  device_name: null
+  mode: shadow
+  packs: auto
+  pack_model: Seplos BMS V3
+  publish_interval: 15
+  stale_after: 90
+  mqtt_port: 1883
+schema:
+  device_name: password
+  mode: list(shadow|primary)
+  packs: list(auto|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16)
+  pack_model: str
+  publish_interval: int(10,300)
+  stale_after: int(30,3600)
+  mqtt_host: str?
+  mqtt_port: port
+  mqtt_user: str?
+  mqtt_password: password?

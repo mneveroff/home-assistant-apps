@@ -1,0 +1,9 @@
+services:
+  seplos_ble:
+    build: .
+    user: "65534:65534"
+    restart: unless-stopped
+    read_only: true
+    volumes:
+      - /run/dbus:/run/dbus:ro
+    env_file: .env

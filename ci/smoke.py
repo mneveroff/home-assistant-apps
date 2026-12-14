@@ -109,13 +109,32 @@ def check_logger(peer):
         assert not Path("/data/telemetry").exists()
 
 
+def simulate_ble():
+    # Only replace the radio in this disposable image, never ship a test mode.
+    Path("/app/seplos_ble.py").write_text("""
+from contextlib import asynccontextmanager
+import time, os, struct
+@asynccontextmanager
+async def connection():
+    assert os.environ['SEPLOS_NAME']=='demo'
+    assert 'SUPERVISOR_TOKEN' not in os.environ
+    async def collect():
+        status=struct.pack(">Hh15H",5310,-200,8500,10000,0,850,1000,2,3319,3031,3320,3319,3031,3031,0,80,80)
+        return time.time(),{'pack_count':4},{i:(status,bytes(52),bytes(18)) for i in range(1,5)}
+    yield collect
+""")
+
+
 def main(app):
-    script = {"seplos": "seplos_mqtt.py", "elinter": "elinter_local.py"}[app]
+    script = {"seplos_ble": "bridge.py", "seplos": "seplos_mqtt.py", "elinter": "elinter_local.py"}[app]
     master, slave = pty.openpty()
     os.fchmod(slave, 0o660)
     options = dict(mqtt_host="127.0.0.1", mqtt_port=1883, stale_after=5 if app == "seplos" else 900,
                    device=os.ttyname(slave), packs="auto", pack_model="Demo", publish_interval=1,
                    time_zone="Europe/London", keep_days=0, inverter_model="Demo")
+    if app == "seplos_ble":
+        simulate_ble()
+        options.update(mode="shadow",device_name="demo",publish_interval=15,stale_after=90)
     Path("/data").mkdir()
     Path("/data/options.json").write_text(json.dumps(options))
     with socket.create_server(("127.0.0.1", 1883)) as listener:
@@ -125,7 +144,13 @@ def main(app):
         try:
             peer = MQTT(listener)
             assert os.stat(f"/proc/{proc.pid}").st_uid == 65534
-            if app == "seplos":
+            if app == "seplos_ble":
+                peer.wait("seplos_ble_shadow/status", b"online")
+                assert all(k.startswith("seplos_ble_shadow/") for k in peer.messages)
+                stack=json.loads(peer.messages["seplos_ble_shadow/stack/state"])
+                assert stack["packs_reporting"]==4 and stack["soc"]==85
+                check_timestamp(stack["oldest_block_at"])
+            elif app == "seplos":
                 check_battery(peer, master)
             else:
                 check_logger(peer)
