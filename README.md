@@ -11,6 +11,8 @@ Each directory builds a single image that can run under Home Assistant Superviso
 
 ## Try a local app
 
+[View the installation screenshots for all three apps](docs/installation/README.md).
+
 These are preview builds.
 While the repository is private, copy the desired app folder from a trusted checkout to the Home Assistant OS `/addons` share, for example `/addons/seplos/config.yaml`.
 Use a fresh checkout without any `.env` files or recordings.
