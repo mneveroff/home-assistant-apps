@@ -1,5 +1,5 @@
 name: E-Linter Local
-version: "0.1.1"
+version: "0.1.2"
 slug: elinter_local
 description: Receive E-Linter logger reports locally and publish inverter sensors over MQTT.
 url: https://github.com/mneveroff/elinter-local

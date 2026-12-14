@@ -156,7 +156,10 @@ def main(app):
                 check_logger(peer)
         finally:
             proc.terminate()
-            proc.wait(timeout=5)
+            if proc.poll() is None:
+                base = {"seplos_ble": "seplos_ble_shadow", "seplos": "seplos", "elinter": "sunsynk"}[app]
+                peer.wait(base + "/status", b"offline")
+            assert proc.wait(timeout=5) == 0, "Unclean shutdown"
     print(app, "OK")
 
 
