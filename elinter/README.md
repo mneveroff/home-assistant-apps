@@ -1,6 +1,6 @@
 # E-Linter Local for Sunsynk
 
-Receive Sunsynk inverter readings locally from an E-Linter Ethernet logger.
+Receive Sunsynk readings over your local network using an E-Linter Ethernet logger without a Modbus adapter.
 The app publishes inverter sensors through MQTT discovery and answers the logger's clock requests.
 
 Use this app if you can direct the logger to Home Assistant through local DNS.

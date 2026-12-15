@@ -1,7 +1,7 @@
 # E-Linter Local for Sunsynk
 
 Check the [logger compatibility and network guide](https://github.com/mneveroff/sunsynk-elinter-local) first.
-This app handles local E-Linter traffic on TCP 51100 only.
+This app receives E-Linter reports on TCP 51100 without a Modbus adapter.
 
 1. Set the inverter’s IANA time zone, for example `Europe/London`.
    The service replies to the logger’s clock requests.

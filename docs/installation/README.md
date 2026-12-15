@@ -6,7 +6,7 @@ The first three views come from repeat installs with temporary app slugs.
 The last view shows each running app.
 Serial numbers are examples and the Bluetooth name is masked.
 
-[Copy the app to Home Assistant and refresh the store](../../README.md#try-a-local-app), then open its page under **Local apps**.
+[Add the repository](../../README.md#installation), then open the app under **Home Assistant Apps**. The screenshots use the [local development build](../../DEVELOPMENT.md#test-a-local-build).
 Select any screenshot to enlarge it.
 
 | Step | [USB](../../seplos/DOCS.md) | [Bluetooth](../../seplos_ble/DOCS.md) | [E-Linter](../../elinter/DOCS.md) |

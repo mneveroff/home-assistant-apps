@@ -1,5 +1,11 @@
 # Development
 
+## Test a local build
+
+For an unpublished build, copy the selected app folder from a clean checkout to the Home Assistant OS `/addons` share.
+Refresh the app store and open **Local apps**. Follow the app's configuration guide before starting it.
+A local build and a repository installation are separate instances. Stop the old instance before switching.
+
 ## Run with Compose
 
 Open the selected app directory, copy `.env.example` to a private `.env`, and follow the corresponding standalone guide for device permissions or storage, then run `docker compose up -d --build`.
