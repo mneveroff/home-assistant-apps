@@ -21,13 +21,15 @@ For parallel tests use a separate broker and simulated inputs.
 
 ## Maintain the packages
 
-The canonical readers live in [seplos-v3-rs485](https://github.com/mneveroff/seplos-v3-rs485), [seplos-v3-ble](https://github.com/mneveroff/seplos-v3-ble) and [sunsynk-elinter-local](https://github.com/mneveroff/sunsynk-elinter-local).
+The source repositories are [seplos-v3-rs485](https://github.com/mneveroff/seplos-v3-rs485), [seplos-v3-ble](https://github.com/mneveroff/seplos-v3-ble) and [sunsynk-elinter-local](https://github.com/mneveroff/sunsynk-elinter-local).
 Keep the four checkouts side by side.
 Change reader code and run reader tests upstream, then commit the change there.
 Edit the common launcher at the root of this repository.
 Each app owns its own config, translations and guide.
 
-Run `python3 sync.py` to refresh the generated files from the three local reader commits.
+Run `python3 sync.py` to refresh the generated files from the two Seplos checkouts and the last [MQTT receiver commit](https://github.com/mneveroff/sunsynk-elinter-local/tree/39c9bfef3c0ec43455da0758a8d6908f89b3bef3).
+The deprecated receiver stays pinned for existing users.
+E-Linter Direct ships separately as a Home Assistant integration.
 The script copies an explicit set of files, adapts the standalone Dockerfile and Compose user, and includes the shared launcher in all three build contexts.
 It imports no history, private configuration or logs.
 Review the diff and run the checks before committing.

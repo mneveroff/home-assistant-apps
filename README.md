@@ -11,13 +11,21 @@
 
 | App repository | Description | Installation |
 | --- | --- | --- |
-| [E-Linter Local for Sunsynk](https://github.com/mneveroff/sunsynk-elinter-local) | Monitor Sunsynk through an E-Linter logger over Ethernet or Wi-Fi without a Modbus adapter. | [Guide with screenshots](docs/installation/elinter.md) |
 | [Seplos V3 Bluetooth](https://github.com/mneveroff/seplos-v3-ble) | Read a battery stack over Bluetooth. | [Guide with screenshots](docs/installation/seplos_ble.md) |
 | [Seplos V3 USB (RS485)](https://github.com/mneveroff/seplos-v3-rs485) | Monitor a battery stack through a USB-to-RS485 cable. | [Guide with screenshots](docs/installation/seplos.md) |
 
-[App setup](#installation) · [Dashboard cards](#dashboard-cards) · [Hardware compatibility](#hardware-compatibility)
+[App setup](#installation) · [Integrations](#home-assistant-integrations) · [Dashboard cards](#dashboard-cards) · [Hardware compatibility](#hardware-compatibility)
 
 If this helped you, you can [sponsor me on GitHub](https://github.com/sponsors/mneveroff) or [buy me a pint](https://donate.stripe.com/dR6fZJ5Tu4yA2pq145).
+
+## Home Assistant integrations
+
+[**E-Linter Direct**](https://github.com/mneveroff/sunsynk-elinter-local) reads a Sunsynk inverter through its stock logger.
+[Install it from Marketplace by link](https://github.com/mneveroff/sunsynk-elinter-local#installation).
+It needs no extra wiring, MQTT broker or DNS changes.
+
+Already using the E-Linter Local app?
+[Move to Direct](docs/installation/elinter.md).
 
 ## Dashboard cards
 
@@ -34,7 +42,7 @@ For other battery integrations, select your sensors in the card editor.
 
 ## Installation
 
-The steps below apply to the three apps.
+These steps apply to the Seplos apps.
 For the card, follow the [Marketplace installation guide](https://github.com/mneveroff/battery-stack-card#installation).
 
 Use **Home Assistant OS** with a running MQTT broker and the [MQTT integration](https://www.home-assistant.io/integrations/mqtt/).
@@ -50,7 +58,7 @@ If you need a broker, install **Mosquitto broker** from **Settings → Apps → 
 | --- | --- | --- | --- |
 | [Seplos V3 USB (RS485)](https://github.com/mneveroff/seplos-v3-rs485#community-reports) | Four Fogstar Energy Stackable 5.12 kWh packs | [Discussion](https://community.home-assistant.io/t/1039835) | [Report hardware](https://github.com/mneveroff/home-assistant-apps/issues/new?template=seplos-usb.yml) |
 | [Seplos V3 Bluetooth](https://github.com/mneveroff/seplos-v3-ble#community-reports) | Four Fogstar Energy Stackable 5.12 kWh packs | [Discussion](https://community.home-assistant.io/t/1039835) | [Report hardware](https://github.com/mneveroff/home-assistant-apps/issues/new?template=seplos-ble.yml) |
-| [E-Linter Local for Sunsynk](https://github.com/mneveroff/sunsynk-elinter-local#community-reports) | Sunsynk SYNK-5K-SG04LP1 with AEMT-0005-01 over Ethernet and Wi-Fi | [Discussion](https://community.home-assistant.io/t/1039837) | [Report hardware](https://github.com/mneveroff/home-assistant-apps/issues/new?template=elinter.yml) |
+| [E-Linter Direct](https://github.com/mneveroff/sunsynk-elinter-local#community-reports) | Sunsynk SYNK-5K-SG04LP1 with AEMT-0005-01 over Ethernet | [Discussion](https://community.home-assistant.io/t/1039837) | [Report hardware](https://github.com/mneveroff/home-assistant-apps/issues/new?template=elinter.yml) |
 
 [All hardware reports](https://github.com/mneveroff/home-assistant-apps/issues?q=is%3Aissue%20label%3Acompatibility) go into one queue, including standalone installations.
 Select an app above to see its reviewed results.

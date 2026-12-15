@@ -1,8 +1,10 @@
-# E-Linter Local for Sunsynk
+# E-Linter Local for Sunsynk (deprecated)
 
-[Step-by-step installation with screenshots](https://github.com/mneveroff/home-assistant-apps/blob/main/docs/installation/elinter.md)
+This MQTT receiver is deprecated.
+For a new installation, use [E-Linter Direct](https://github.com/mneveroff/sunsynk-elinter-local#installation).
+Existing users can [switch to Direct](https://github.com/mneveroff/sunsynk-elinter-local/blob/main/docs/migration.md) or keep using the [original app](https://github.com/mneveroff/home-assistant-apps/blob/c6ae6c8f1db91258a002997537410cfa44d00a56/docs/installation/elinter.md).
 
-Check the [logger compatibility and network guide](https://github.com/mneveroff/sunsynk-elinter-local) first.
+Check the [logger compatibility and network guide](https://github.com/mneveroff/sunsynk-elinter-local/tree/39c9bfef3c0ec43455da0758a8d6908f89b3bef3) first.
 This app receives E-Linter reports on TCP 51100 without a Modbus adapter.
 
 The AEMT-0005-01 was tested over Ethernet and 2.4 GHz Wi-Fi. The Wi-Fi-only stick is unverified.
@@ -35,7 +37,7 @@ Treat app backups as private.
 
 The Log tab reports when MQTT connects, which stream arrived first and when both streams are current. A running process can still be waiting for logger traffic.
 
-The reader publishes separate [MQTT availability and UTC receipt times](https://github.com/mneveroff/sunsynk-elinter-local#monitoring-the-feed) for measurements and settings.
+The reader publishes separate [MQTT availability and UTC receipt times](https://github.com/mneveroff/sunsynk-elinter-local/tree/39c9bfef3c0ec43455da0758a8d6908f89b3bef3#monitoring-the-feed) for measurements and settings.
 Use the diagnostic timestamp sensors or subscribe directly.
 After reconnecting, wait for the next report on each stream.
 Configure alerts outside the app.

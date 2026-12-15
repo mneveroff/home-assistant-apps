@@ -44,18 +44,18 @@ views:
     title: Inverter · E-Linter
     entities:
     - icon: mdi:battery
-      entity: sensor.sunsynk_battery_soc
+      entity: sensor.sunsynk_e_linter_direct_battery_soc
       name: Charge
     - icon: mdi:flash
-      entity: sensor.sunsynk_battery_power
+      entity: sensor.sunsynk_e_linter_direct_battery_power
       name: Power (+ discharge)
     - icon: mdi:sine-wave
-      entity: sensor.sunsynk_battery_voltage
+      entity: sensor.sunsynk_e_linter_direct_battery_voltage
       name: Voltage
     - icon: mdi:home
-      entity: sensor.sunsynk_load_power
+      entity: sensor.sunsynk_e_linter_direct_load_power
       name: House load
     - icon: mdi:solar-power
-      entity: sensor.sunsynk_pv_power
+      entity: sensor.sunsynk_e_linter_direct_pv_power
       name: Solar
     show_header_toggle: false

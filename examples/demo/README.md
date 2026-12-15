@@ -16,7 +16,7 @@ The two Seplos readers observe the same stack, so the Unified view takes battery
 
 ## Setup
 
-1. Configure E-Linter and the USB reader as primary publishers for their respective devices.
+1. Install [E-Linter Direct](https://github.com/mneveroff/sunsynk-elinter-local#installation) and set up the USB reader as the primary battery source.
    Run Bluetooth in shadow mode for an independent wireless view.
 2. For the BLE tab, merge the sensor list from [bluetooth.yaml](bluetooth.yaml) into your MQTT configuration.
    Skip any sensors already present via discovery or the comparison example.

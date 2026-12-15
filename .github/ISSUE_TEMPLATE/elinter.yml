@@ -1,13 +1,22 @@
-name: Sunsynk E-Linter compatibility
+name: E-Linter Direct or legacy receiver compatibility
 description: Share a working setup, missing readings or an unsuccessful test.
-title: '[Sunsynk E-Linter] '
+title: '[E-Linter] '
 labels:
 - compatibility
 - elinter
 body:
 - type: markdown
   attributes:
-    value: Report HA app or standalone hardware here. Working, partial and unsuccessful tests all help. This report is public. Leave out serial numbers, device names, network addresses, QR codes, passwords, screenshots and raw logs.
+    value: Share what happened with your inverter and logger. This report is public. Leave out serial numbers, device names, network addresses, QR codes, passwords, screenshots and raw logs.
+- type: dropdown
+  id: reader
+  attributes:
+    label: Which reader did you try?
+    options:
+    - E-Linter Direct (Home Assistant integration)
+    - E-Linter Local (legacy MQTT app or Docker)
+  validations:
+    required: true
 - type: input
   id: model
   attributes:
@@ -43,7 +52,7 @@ body:
   id: version
   attributes:
     label: Installation method and version
-    description: Include the HA app version or the standalone reader version or commit.
+    description: Include Home Assistant Core and reader versions. Say whether you used Marketplace, HACS, a manual installation or the old receiver.
   validations:
     required: true
 - type: dropdown
@@ -60,6 +69,6 @@ body:
   id: observations
   attributes:
     label: What did you see?
-    description: Which feeds updated, measurements, settings or both? Which readings matched the inverter display?
+    description: Did setup finish? Which profile did you choose? Did Last report advance? Include any missing readings and how the signs and units compare with the display.
   validations:
     required: true

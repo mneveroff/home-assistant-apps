@@ -1,7 +1,5 @@
 # Installation guides
 
-Choose the connection you have. Each guide starts with the app store and ends with a check for live readings.
-
-- **[Install E-Linter Local for Sunsynk](elinter.md)** — Use the existing Sunsynk E-Linter logger without a Modbus adapter.
-- **[Install Seplos V3 USB (RS485)](seplos.md)** — Listen to the RS485 link between battery packs using one USB cable.
-- **[Install Seplos V3 Bluetooth](seplos_ble.md)** — Scan for the stack over Bluetooth and choose how to publish readings.
+- [Seplos V3 USB (RS485)](seplos.md) listens to the link between battery packs.
+- [Seplos V3 Bluetooth](seplos_ble.md) reads the stack over one wireless connection.
+- [E-Linter Direct](elinter.md) reads the inverter through the logger as a separate Home Assistant integration.

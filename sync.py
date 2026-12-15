@@ -13,8 +13,10 @@ APPS = {
 def export(app, repo, files, check):
     folder = ROOT / app
 
+    revision = "39c9bfef3c0ec43455da0758a8d6908f89b3bef3" if app == "elinter" else "HEAD"
+
     def read(name):
-        return subprocess.check_output(["git", "-C", ROOT.parent / repo, "show", "HEAD:" + name])
+        return subprocess.check_output(["git", "-C", ROOT.parent / repo, "show", revision + ":" + name])
 
     generated = {name: read(name) for name in files + ["LICENSE", ".env.example"]}
     generated["launch.py"] = (ROOT / "launch.py").read_bytes()
