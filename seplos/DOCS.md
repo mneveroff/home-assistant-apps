@@ -1,5 +1,7 @@
 # Seplos V3 USB (RS485)
 
+[Step-by-step installation with screenshots](https://github.com/mneveroff/home-assistant-apps/blob/main/docs/installation/seplos.md)
+
 A USB-to-RS485 cable was supplied with the four Fogstar packs used for testing.
 One spare RS485 link port was enough to read the whole stack.
 See the [hardware and compatibility guide](https://github.com/mneveroff/seplos-v3-rs485#hardware) before connecting a cable.

@@ -1,5 +1,7 @@
 # E-Linter Local for Sunsynk
 
+[Step-by-step installation with screenshots](https://github.com/mneveroff/home-assistant-apps/blob/main/docs/installation/elinter.md)
+
 Receive Sunsynk readings over your local network using an E-Linter Ethernet logger without a Modbus adapter.
 The app publishes inverter sensors through MQTT discovery and answers the logger's clock requests.
 

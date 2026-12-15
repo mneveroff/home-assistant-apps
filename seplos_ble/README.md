@@ -1,5 +1,7 @@
 # Seplos V3 Bluetooth
 
+[Step-by-step installation with screenshots](https://github.com/mneveroff/home-assistant-apps/blob/main/docs/installation/seplos_ble.md)
+
 Monitor a Seplos V3 battery stack through the local Bluetooth adapter.
 Start with an empty device name and open the Web UI to find a nearby stack.
 

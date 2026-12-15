@@ -1,5 +1,7 @@
 # Seplos V3 Bluetooth
 
+[Step-by-step installation with screenshots](https://github.com/mneveroff/home-assistant-apps/blob/main/docs/installation/seplos_ble.md)
+
 One local Bluetooth adapter can monitor a stack without a USB cable.
 Tested with a four-pack Fogstar Energy Stackable 5.12 kWh installation.
 This app uses the host BlueZ service through D-Bus. Remote Bluetooth proxies are unsupported.

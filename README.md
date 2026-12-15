@@ -2,9 +2,9 @@
 
 | App | Description |
 | --- | --- |
-| [E-Linter Local for Sunsynk](elinter/DOCS.md) | Monitor Sunsynk through an E-Linter Ethernet logger without a Modbus adapter. |
-| [Seplos V3 Bluetooth](seplos_ble/DOCS.md) | Read a battery stack over Bluetooth. |
-| [Seplos V3 USB (RS485)](seplos/DOCS.md) | Monitor a battery stack through a USB-to-RS485 cable. |
+| [E-Linter Local for Sunsynk](docs/installation/elinter.md) | Monitor Sunsynk through an E-Linter Ethernet logger without a Modbus adapter. |
+| [Seplos V3 Bluetooth](docs/installation/seplos_ble.md) | Read a battery stack over Bluetooth. |
+| [Seplos V3 USB (RS485)](docs/installation/seplos.md) | Monitor a battery stack through a USB-to-RS485 cable. |
 
 ## Installation
 
@@ -15,6 +15,6 @@ If you need a broker, install **Mosquitto broker** from **Settings → Apps → 
 
 1. Click the button and confirm **Add**. To add it manually, open **Settings → Apps → Install app → ⋮ → Repositories**, paste `https://github.com/mneveroff/home-assistant-apps` and select **Add**.
 2. In **Settings → Apps → Install app**, find **Home Assistant Apps**. Choose an app from the table above and select **Install**.
-3. Follow its linked configuration guide, then check the **Log** tab for fresh readings.
+3. Follow its linked installation guide, then check the **Log** tab for fresh readings.
 
-[Installation screenshots](docs/installation/README.md) · [Examples](examples/README.md) · [Docker and development](DEVELOPMENT.md) · [Support](SUPPORT.md)
+[Examples](examples/README.md) · [Docker and development](DEVELOPMENT.md) · [Support](SUPPORT.md)

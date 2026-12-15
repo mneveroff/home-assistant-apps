@@ -1,5 +1,7 @@
 # E-Linter Local for Sunsynk
 
+[Step-by-step installation with screenshots](https://github.com/mneveroff/home-assistant-apps/blob/main/docs/installation/elinter.md)
+
 Check the [logger compatibility and network guide](https://github.com/mneveroff/sunsynk-elinter-local) first.
 This app receives E-Linter reports on TCP 51100 without a Modbus adapter.
 
