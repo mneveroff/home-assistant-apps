@@ -1,12 +1,12 @@
 configuration:
   device_name:
-    name: Bluetooth device name
-    description: Open Web UI to scan, or enter the exact master name. Leave blank to start in scan-only mode. Names may contain serials.
+    name: Bluetooth device name (leave blank to scan)
+    description: Start with the field empty, then choose Open Web UI → Scan nearby devices. Save the exact master name and restart. Names can contain serial numbers.
   mode:
     name: Publishing mode
     description: Shadow publishes only to seplos_ble_shadow without discovery. Primary takes over the existing Seplos entities. Stop the USB publisher before enabling primary.
   packs:
-    name: Expected battery packs
+    name: Number of battery packs
     description: Auto learns the count on first success. Select a fixed count before switching to primary.
   pack_model:
     name: Battery model

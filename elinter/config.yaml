@@ -1,5 +1,5 @@
 name: E-Linter Local for Sunsynk
-version: "0.1.3"
+version: "0.1.4"
 stage: experimental
 slug: elinter_local
 description: Monitor Sunsynk without Modbus using an E-Linter Ethernet logger, local DNS and MQTT discovery.

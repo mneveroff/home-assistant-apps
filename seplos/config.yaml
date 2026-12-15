@@ -1,5 +1,5 @@
 name: Seplos V3 USB (RS485)
-version: "0.1.3"
+version: "0.1.4"
 stage: experimental
 slug: seplos_v3_passive_mqtt
 description: Monitor Seplos V3 packs and cells over USB-to-RS485 with MQTT discovery. Tested on Fogstar Energy Stackable batteries.

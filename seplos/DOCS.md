@@ -11,6 +11,7 @@ See the [hardware and compatibility guide](https://github.com/mneveroff/seplos-v
 1. Select the serial adapter connected to the battery stack, preferably by its stable by-id path.
    The selector lists serial devices, including adapters used for other purposes.
    Compare the list before and after plugging in the battery USB cable. CH340 and 1a86 identify a common adapter family. They cannot identify the attached equipment.
+   If the adapter names are cut off, rotate your phone or compare the full paths on a wider screen.
    Leave any Zigbee, Z-Wave or inverter adapters alone.
 2. Choose **auto** to discover reporting addresses or a count from 1 to 16 to expect consecutive addresses starting at 1.
    The model name is a display label.
