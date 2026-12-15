@@ -51,8 +51,8 @@ Change reader code and run reader tests upstream, then commit the change there.
 Edit the common launcher at the root of this repository.
 Each app owns its own config, translations and guide.
 
-Run `python3 sync.py` to refresh the generated files from the two local Git commits.
-The script copies an explicit set of files, adapts the standalone Dockerfile and Compose user, and includes the shared launcher in both build contexts.
+Run `python3 sync.py` to refresh the generated files from the three local reader commits.
+The script copies an explicit set of files, adapts the standalone Dockerfile and Compose user, and includes the shared launcher in all three build contexts.
 It imports no history, private configuration or logs.
 Review the diff and run the checks before committing.
 
@@ -61,7 +61,7 @@ python3 sync.py --check
 python3 -m unittest discover -v  # needs PyYAML
 ```
 
-The [image workflow](.github/workflows/images.yml) builds for ARM64 and AMD64 on manual dispatch or a matching version tag such as `v0.1.1`.
+The [image workflow](.github/workflows/images.yml) builds for ARM64 and AMD64 on manual dispatch or a matching version tag such as `v0.1.3`.
 All config versions must match the tag.
 The workflow keeps OCI archives as private Actions artifacts for seven days without pushing to a registry.
 

@@ -4,17 +4,24 @@ configuration:
     description: Use an IANA zone such as Europe/London. The logger requests the local time.
   inverter_model:
     name: Inverter model
+    description: Display label for the inverter. This does not select a protocol.
   keep_days:
     name: Raw recording (days)
     description: Zero disables recording. Existing logs are kept and can contain private identifiers.
   stale_after:
     name: Mark unavailable after (seconds)
+    description: Seconds without fresh data before marking the feed unavailable.
   mqtt_host:
     name: External MQTT broker
     description: Leave blank to use the broker registered with Supervisor.
   mqtt_port:
     name: External MQTT port
+    description: External broker port. The default is 1883.
   mqtt_user:
     name: External MQTT username
+    description: Username for the external broker. Leave blank for Supervisor MQTT.
   mqtt_password:
     name: External MQTT password
+    description: Password for the external broker. Leave blank for Supervisor MQTT.
+network:
+  51100/tcp: Local E-Linter logger connection

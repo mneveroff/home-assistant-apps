@@ -10,16 +10,22 @@ configuration:
     description: Auto learns the count on first success. Select a fixed count before switching to primary.
   pack_model:
     name: Battery model
+    description: Display label for the batteries. This does not select a protocol.
   publish_interval:
     name: Update interval (seconds)
+    description: Seconds between updates. Use a shorter interval than the stale timeout.
   stale_after:
     name: Mark unavailable after (seconds)
+    description: Seconds without fresh data before marking the feed unavailable.
   mqtt_host:
     name: External MQTT broker
     description: Leave blank to use the broker registered with Supervisor.
   mqtt_port:
     name: External MQTT port
+    description: External broker port. The default is 1883.
   mqtt_user:
     name: External MQTT username
+    description: Username for the external broker. Leave blank for Supervisor MQTT.
   mqtt_password:
     name: External MQTT password
+    description: Password for the external broker. Leave blank for Supervisor MQTT.

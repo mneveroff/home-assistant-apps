@@ -36,3 +36,24 @@ These flags cannot establish whether a separate JK balancer is transferring ener
 Stop the Bluetooth app before restarting USB. Restore the USB restart policy and check fresh, complete reports.
 Return the Bluetooth app to shadow before starting it again alongside USB.
 There is no need to delete devices or history.
+
+## Configuration example
+
+The app needs host D-Bus access to reach the local BlueZ Bluetooth service.
+The scan only lists advertised candidates and never changes the saved name.
+For example, use a verified Bluetooth name, shadow mode, four packs and the display model **Fogstar Energy 5.12 kWh**.
+Read every 15 seconds and mark data unavailable after 90 seconds without a complete sample.
+Use at least twice the update interval and at least two seconds per expected pack for the timeout.
+Allow at least 32 seconds with automatic detection.
+
+## MQTT and support
+
+Leave the external host, username and password blank to use Supervisor MQTT.
+For a separate broker, enter its host (for example `mqtt.example.org`), port (normally 1883) and credentials for a dedicated MQTT user.
+The app uses unencrypted MQTT on a trusted local network.
+If no entities appear, check the MQTT integration, broker and app log.
+Shadow mode intentionally skips discovery.
+
+Released under the MIT License.
+[Report an issue](https://github.com/mneveroff/home-assistant-apps/issues) with the app version and redacted logs.
+Remove device names, serial numbers, addresses and credentials before sharing.

@@ -27,3 +27,21 @@ Use one reader per adapter and one Seplos stack per broker.
 Check [the reporting count, availability and UTC block timestamps](https://github.com/mneveroff/seplos-v3-passive-mqtt#monitoring-the-feed) using MQTT or Home Assistant.
 The optional timestamp entities are disabled by default.
 Set the expected count in your monitoring system, including when automatic discovery is enabled.
+
+## Configuration example
+
+Use the selected USB serial path for **Battery USB adapter**, **4** for **Number of battery packs** and **Fogstar Energy 5.12 kWh** as the display model.
+The update interval controls publication frequency in seconds.
+For example, publish every 10 seconds and mark a pack unavailable after 60 seconds without fresh reports.
+Keep the timeout longer than the update interval.
+
+## MQTT and support
+
+Leave the external host, username and password blank to use Supervisor MQTT.
+For a separate broker, enter its host (for example `mqtt.example.org`), port (normally 1883) and credentials for a dedicated MQTT user.
+The app uses unencrypted MQTT on a trusted local network.
+If no entities appear, check the MQTT integration, broker and app log.
+
+Released under the MIT License.
+[Report an issue](https://github.com/mneveroff/home-assistant-apps/issues) with the app version and redacted logs.
+Remove device names, serial numbers, addresses and credentials before sharing.

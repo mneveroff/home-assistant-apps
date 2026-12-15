@@ -1,6 +1,7 @@
 name: Seplos V3 Bluetooth MQTT
 slug: seplos_v3_ble
 version: "0.1.3"
+stage: experimental
 description: Read a Seplos V3 stack through local Bluetooth and compare it with USB or publish to Home Assistant.
 url: https://github.com/mneveroff/seplos-v3-ble
 arch: [aarch64, amd64]

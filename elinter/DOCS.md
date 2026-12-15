@@ -29,3 +29,20 @@ The reader publishes separate [MQTT availability and UTC receipt times](https://
 Use the diagnostic timestamp sensors or subscribe directly.
 After reconnecting, wait for the next report on each stream.
 Configure alerts outside the app.
+
+## Configuration example
+
+For a UK installation use **Europe/London**, the display label **Sunsynk hybrid**, zero raw recording days and a 900-second stale timeout.
+The timeout applies separately to settings and measurements.
+If only one stream is online, check the Log tab for the missing report and verify local routing before restarting.
+
+## MQTT and support
+
+Leave the external host, username and password blank to use Supervisor MQTT.
+For a separate broker, enter its host (for example `mqtt.example.org`), port (normally 1883) and credentials for a dedicated MQTT user.
+The app uses unencrypted MQTT on a trusted local network.
+If no entities appear, check the MQTT integration, broker and app log.
+
+Released under the MIT License.
+[Report an issue](https://github.com/mneveroff/home-assistant-apps/issues) with the app version and redacted logs.
+Remove device names, serial numbers, addresses and credentials before sharing.
