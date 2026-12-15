@@ -1,5 +1,9 @@
 # Apps by @mneveroff
 
+[![HA apps release](https://img.shields.io/github/v/release/mneveroff/home-assistant-apps?include_prereleases&label=HA%20apps)](https://github.com/mneveroff/home-assistant-apps/releases)
+[![App image builds](https://img.shields.io/github/actions/workflow/status/mneveroff/home-assistant-apps/images.yml?event=push&label=app%20images)](https://github.com/mneveroff/home-assistant-apps/actions/workflows/images.yml)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+
 | App | Description |
 | --- | --- |
 | [E-Linter Local for Sunsynk](docs/installation/elinter.md) | Monitor Sunsynk through an E-Linter logger over Ethernet or Wi-Fi without a Modbus adapter. |
@@ -16,5 +20,16 @@ If you need a broker, install **Mosquitto broker** from **Settings → Apps → 
 1. Click the button and confirm **Add**. To add it manually, open **Settings → Apps → Install app → ⋮ → Repositories**, paste `https://github.com/mneveroff/home-assistant-apps` and select **Add**.
 2. In **Settings → Apps → Install app**, find **Apps by @mneveroff**. Choose an app from the table above and select **Install**.
 3. Follow its linked installation guide, then check the **Log** tab for fresh readings.
+
+## Hardware compatibility
+
+| App | Tested hardware | Community | Share a result |
+| --- | --- | --- | --- |
+| [Seplos V3 USB (RS485)](https://github.com/mneveroff/seplos-v3-rs485#community-reports) | Four Fogstar Energy Stackable 5.12 kWh packs | [Discussion](https://community.home-assistant.io/t/1039835) | [Report hardware](https://github.com/mneveroff/seplos-v3-rs485/issues/new?template=compatibility.yml) |
+| [Seplos V3 Bluetooth](https://github.com/mneveroff/seplos-v3-ble#community-reports) | Four Fogstar Energy Stackable 5.12 kWh packs | [Discussion](https://community.home-assistant.io/t/1039835) | [Report hardware](https://github.com/mneveroff/seplos-v3-ble/issues/new?template=compatibility.yml) |
+| [E-Linter Local for Sunsynk](https://github.com/mneveroff/sunsynk-elinter-local#community-reports) | Sunsynk SYNK-5K-SG04LP1 with AEMT-0005-01 over Ethernet and Wi-Fi | [Discussion](https://community.home-assistant.io/t/1039837) | [Report hardware](https://github.com/mneveroff/sunsynk-elinter-local/issues/new?template=compatibility.yml) |
+
+Each app links to its own table of independent reports.
+Partial results help too.
 
 [Examples](examples/README.md) · [Docker and development](DEVELOPMENT.md) · [Support](SUPPORT.md)
