@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768" width="768" height="768">
+  <title>E-Linter Local for Sunsynk</title>
+  <path fill="#fff" stroke="#d7e0e8" stroke-width="7" d="M344 42Q384 18 424 42L636 170Q674 193 674 237V531Q674 575 636 598L424 726Q384 750 344 726L132 598Q94 575 94 531V237Q94 193 132 170Z"/>
+  <g fill="none" stroke="#031625" stroke-width="21" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke="#fb8c00" stroke-width="28" d="M384 118V155M297 147L321 175M248 215L285 228M471 147L447 175M520 215L483 228"/>
+    <path fill="#fb8c00" stroke="none" d="M312 253a72 72 0 0 1 144 0Z"/>
+    <rect x="211" y="277" width="346" height="220" rx="47"/>
+    <rect x="297" y="333" width="174" height="60" rx="10" stroke-width="20"/>
+    <path stroke-width="31" d="M332 434h0M384 434h0M436 434h0"/>
+    <path stroke-width="19" d="M384 499V548M266 586V568Q266 551 283 551H485Q502 551 502 568V586"/>
+    <g fill="#ffad00" stroke-width="16">
+      <rect x="355" y="534" width="58" height="45" rx="12"/>
+      <rect x="236" y="582" width="60" height="41" rx="11"/>
+      <rect x="472" y="582" width="60" height="41" rx="11"/>
+    </g>
+  </g>
+</svg>

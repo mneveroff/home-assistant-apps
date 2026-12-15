@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768" width="768" height="768">
+  <title>Seplos V3 Bluetooth</title>
+  <path fill="#fff" stroke="#d7e0e8" stroke-width="7" d="M344 42Q384 18 424 42L636 170Q674 193 674 237V531Q674 575 636 598L424 726Q384 750 344 726L132 598Q94 575 94 531V237Q94 193 132 170Z"/>
+  <g fill="none" stroke="#031625" stroke-width="21" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M261 192V177Q261 155 283 155H305Q327 155 327 177V192M441 192V177Q441 155 463 155H485Q507 155 507 177V192"/>
+    <rect x="214" y="192" width="340" height="90" rx="33" fill="#fff"/>
+    <rect x="214" y="282" width="340" height="90" rx="33" fill="#fff"/>
+    <rect x="214" y="372" width="340" height="90" rx="33" fill="#fff"/>
+    <path stroke="#006aff" stroke-width="30" d="M478 237h24M478 327h24M478 417h24"/>
+    <path stroke-width="17" d="M342 523L426 592L384 628V488L426 524L342 597"/>
+    <path stroke="#006aff" d="M258 503C227 535 227 587 258 619M289 530C270 548 270 574 289 592M510 503C541 535 541 587 510 619M479 530C498 548 498 574"/>
+  </g>
+</svg>

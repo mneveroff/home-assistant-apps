@@ -51,3 +51,9 @@ for app in seplos elinter seplos_ble; do
 done
 docker run --rm -i --network none test-seplos_ble python3 - < ci/check_ble.py
 ```
+
+## App artwork
+
+Edit the square SVG masters in [artwork](artwork). Run `npm ci --ignore-scripts` in that directory, then `npm run build` and `npm test`.
+The renderer outlines [Inter](https://rsms.me/inter/) lettering for the horizontal SVGs and writes the store assets to each app folder.
+The transparent PNGs use a white badge for contrast on light and dark themes. Icons are 128 × 128 and logos are 250 × 100.
