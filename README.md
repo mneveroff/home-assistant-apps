@@ -5,6 +5,8 @@
 [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-mneveroff-ea4aaa)](https://github.com/sponsors/mneveroff)
 
+## Home Assistant Apps
+
 [![Add the app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps)
 
 | App repository | Description | Installation |
@@ -13,21 +15,34 @@
 | [Seplos V3 Bluetooth](https://github.com/mneveroff/seplos-v3-ble) | Read a battery stack over Bluetooth. | [Guide with screenshots](docs/installation/seplos_ble.md) |
 | [Seplos V3 USB (RS485)](https://github.com/mneveroff/seplos-v3-rs485) | Monitor a battery stack through a USB-to-RS485 cable. | [Guide with screenshots](docs/installation/seplos.md) |
 
+[App setup](#installation) · [Dashboard cards](#dashboard-cards) · [Hardware compatibility](#hardware-compatibility)
+
 If this helped you, you can [sponsor me on GitHub](https://github.com/sponsors/mneveroff) or [buy me a pint](https://donate.stripe.com/dR6fZJ5Tu4yA2pq145).
 
+## Dashboard cards
+
+| Card | Description |
+| --- | --- |
+| [Battery Stack Card](https://github.com/mneveroff/battery-stack-card) | Compare charge, power, temperature and cell voltages across battery packs. |
+
+[![Open Battery Stack Card in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mneveroff&repository=battery-stack-card&category=plugin)
+
+The card finds the default pack sensors from Seplos USB or Seplos Bluetooth in primary mode.
+For other battery integrations, select your sensors in the card editor.
+
+![Battery Stack Card showing four packs with sample readings](https://raw.githubusercontent.com/mneveroff/battery-stack-card/v0.1.1/docs/overview.png)
+
 ## Installation
+
+The steps below apply to the three apps.
+For the card, follow the [Marketplace installation guide](https://github.com/mneveroff/battery-stack-card#installation).
 
 Use **Home Assistant OS** with a running MQTT broker and the [MQTT integration](https://www.home-assistant.io/integrations/mqtt/).
 If you need a broker, install **Mosquitto broker** from **Settings → Apps → Install app**, start it and confirm MQTT under **Settings → Devices & services**.
 
 1. [Add the app repository](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps) and confirm **Add**. To add it manually, open **Settings → Apps → Install app → ⋮ → Repositories**, paste `https://github.com/mneveroff/home-assistant-apps` and select **Add**.
 2. In **Settings → Apps → Install app**, find **Apps by @mneveroff**. Choose the app you want and select **Install**.
-3. Follow its guide in the table above, then check the **Log** tab for fresh readings.
-
-## Optional dashboard card
-
-The [Battery Stack Card](https://github.com/mneveroff/battery-stack-card) shows charge, power, temperature and cell voltages from either Seplos app.
-[Install the card through Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mneveroff&repository=battery-stack-card&category=plugin) after setting up the reader.
+3. Follow its guide in the [apps table](#home-assistant-apps), then check the **Log** tab for fresh readings.
 
 ## Hardware compatibility
 
