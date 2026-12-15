@@ -11,9 +11,9 @@ Only Modbus read requests are sent to the BMS. There are no battery control enti
 
 1. Enable the MQTT integration and start a broker. Install this app and leave automatic start off.
 2. Disconnect the phone. Start with a blank name and choose **Open Web UI → Scan nearby devices**. Confirm the master against the Seplos app. FFF0 can match unrelated devices. Use **Copy name**, paste into Configuration, save and restart. You can also scan while configured without clearing the name. Connected stacks may stop advertising. If necessary, enter the exact name manually. It can contain a serial number. Keep it out of screenshots and backups shared with others.
-3. Leave **Publishing mode** on **shadow**. Select the known pack count or use auto for discovery. Set the battery model, a 15 second update interval and a 90 second stale timeout. The mode, name and MQTT settings apply on restart.
+3. Choose **Publishing mode**. For Bluetooth alone, stop any existing USB publisher and its restart hooks, select **primary** and set the physical pack count. To compare with USB, keep **shadow**. Leave the update interval at 15 seconds and the timeout at 90 seconds.
 4. Leave external broker settings empty for Supervisor discovery. Only use a trusted local network for unencrypted MQTT.
-5. Start and check Logs for consecutive fresh reports. In MQTT, listen to `seplos_ble_shadow/#`. Shadow sends non-retained state and availability without Home Assistant discovery. Existing USB entities continue to use their original source.
+5. Save, restart and check **Log** for fresh reports. In primary mode, open **Settings → Devices & services → MQTT** and check the stack and each pack. In shadow mode, listen to `seplos_ble_shadow/stack/state` and check `packs_reporting`. Shadow mode creates no devices.
 
 The app holds one BLE connection. Stop it before using the phone app or another Bluetooth diagnostic tool.
 Automatic detection learns the first complete pack count per run. A fixed count prevents a missing pack being accepted at startup.

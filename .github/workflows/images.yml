@@ -1,4 +1,4 @@
-name: Build private app images
+name: Build and test app images
 on:
   workflow_dispatch:
   push:

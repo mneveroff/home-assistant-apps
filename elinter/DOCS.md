@@ -5,6 +5,8 @@
 Check the [logger compatibility and network guide](https://github.com/mneveroff/sunsynk-elinter-local) first.
 This app receives E-Linter reports on TCP 51100 without a Modbus adapter.
 
+## First run
+
 1. Set the inverter’s IANA time zone, for example `Europe/London`.
    The service replies to the logger’s clock requests.
    The model name is a display label.
@@ -15,7 +17,9 @@ This app receives E-Linter reports on TCP 51100 without a Modbus adapter.
    Keep this unencrypted port off the internet.
 4. Save the old DNS settings before pointing the logger at the HA host.
    Stop the previous E-Linter service first.
-   Allow a full reporting interval and check the MQTT devices in Home Assistant.
+   For the tested UK logger, create local DNS A records for both `ukiot.sunsynk.net` and `iot.e-linter.com` with the Home Assistant host’s LAN address. Check the destinations for your region and scope the overrides to the logger where possible.
+   This interrupts updates to Sunsynk Connect.
+5. Wait about five minutes for a power report. Check **Log** for both measurements and settings, then open **Settings → Devices & services → MQTT** and compare the inverter readings with its display.
    To roll back, stop the app, restore DNS and restart the old service.
 
 No cloud relay is enabled in app mode.

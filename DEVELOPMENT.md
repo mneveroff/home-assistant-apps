@@ -39,7 +39,7 @@ python3 -m unittest discover -v  # needs PyYAML
 
 The [image workflow](.github/workflows/images.yml) builds for ARM64 and AMD64 on manual dispatch or a matching version tag such as `v0.1.3`.
 All config versions must match the tag.
-The workflow keeps OCI archives as private Actions artifacts for seven days without pushing to a registry.
+The workflow keeps OCI archives as Actions artifacts for seven days without pushing to a registry.
 
 To check the full path from synthetic reports to MQTT, run this from the repository root.
 The tests use an isolated loopback broker and a pseudo-terminal without mounting any host devices or data.

@@ -6,6 +6,8 @@ A USB-to-RS485 cable was supplied with the four Fogstar packs used for testing.
 One spare RS485 link port was enough to read the whole stack.
 See the [hardware and compatibility guide](https://github.com/mneveroff/seplos-v3-rs485#hardware) before connecting a cable.
 
+## First run
+
 1. Select the serial adapter connected to the battery stack, preferably by its stable by-id path.
    The selector lists serial devices, including adapters used for other purposes.
    Compare the list before and after plugging in the battery USB cable. CH340 and 1a86 identify a common adapter family. They cannot identify the attached equipment.
