@@ -1,4 +1,4 @@
-name: Build private energy images
+name: Build private app images
 on:
   workflow_dispatch:
   push:

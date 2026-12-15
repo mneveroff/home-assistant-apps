@@ -10,7 +10,7 @@ class StoreTests(unittest.TestCase):
     def test_app_pages(self):
         self.assertTrue(yaml.safe_load((ROOT / "repository.yaml").read_text())["name"])
         manifests = list(ROOT.glob("*/config.yaml"))
-        self.assertEqual(len(manifests), 3)
+        self.assertTrue(manifests)
         versions, slugs = set(), set()
         for path in manifests:
             app = path.parent

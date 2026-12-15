@@ -1,0 +1,92 @@
+mqtt:
+  sensor:
+  - name: BLE shadow soc
+    unique_id: ble_shadow_soc
+    state_topic: seplos_ble_shadow/stack/state
+    value_template: '{{ value_json.soc }}'
+    expire_after: 90
+    availability_topic: seplos_ble_shadow/status
+    unit_of_measurement: '%'
+  - name: BLE shadow power
+    unique_id: ble_shadow_power
+    state_topic: seplos_ble_shadow/stack/state
+    value_template: '{{ value_json.power }}'
+    expire_after: 90
+    availability_topic: seplos_ble_shadow/status
+    unit_of_measurement: W
+  - name: BLE shadow voltage
+    unique_id: ble_shadow_voltage
+    state_topic: seplos_ble_shadow/stack/state
+    value_template: '{{ value_json.voltage }}'
+    expire_after: 90
+    availability_topic: seplos_ble_shadow/status
+    unit_of_measurement: V
+  - name: BLE shadow packs reporting
+    unique_id: ble_shadow_packs_reporting
+    state_topic: seplos_ble_shadow/stack/state
+    value_template: '{{ value_json.packs_reporting }}'
+    expire_after: 90
+    availability_topic: seplos_ble_shadow/status
+  - name: BLE shadow cell delta max mv
+    unique_id: ble_shadow_cell_delta_max_mv
+    state_topic: seplos_ble_shadow/stack/state
+    value_template: '{{ value_json.cell_delta_max_mv }}'
+    expire_after: 90
+    availability_topic: seplos_ble_shadow/status
+    unit_of_measurement: mV
+  - name: BLE shadow pack 1 SOC
+    unique_id: ble_shadow_pack1_soc
+    default_entity_id: sensor.ble_shadow_pack1_soc
+    unit_of_measurement: '%'
+    device_class: battery
+    state_topic: seplos_ble_shadow/pack1/state
+    value_template: '{{ value_json.soc }}'
+    json_attributes_topic: seplos_ble_shadow/pack1/state
+    expire_after: 90
+    availability_topic: seplos_ble_shadow/status
+    json_attributes_template: '{{ dict(power_display=(value_json.power|string ~ '' W''), temperature_display=(value_json.temp_max|string
+      ~ '' °C''), spread_display=(value_json.cell_delta_mv|string ~ '' mV''), balancing_display=(''Balancing'' if
+      value_json.balancing else ''Idle''), state_label=value_json.state, problem=value_json.problem, alarm_text=value_json.alarm_text,
+      cells=value_json.cells, balancing_cells=value_json.balancing_cells) | to_json }}'
+  - name: BLE shadow pack 2 SOC
+    unique_id: ble_shadow_pack2_soc
+    default_entity_id: sensor.ble_shadow_pack2_soc
+    unit_of_measurement: '%'
+    device_class: battery
+    state_topic: seplos_ble_shadow/pack2/state
+    value_template: '{{ value_json.soc }}'
+    json_attributes_topic: seplos_ble_shadow/pack2/state
+    expire_after: 90
+    availability_topic: seplos_ble_shadow/status
+    json_attributes_template: '{{ dict(power_display=(value_json.power|string ~ '' W''), temperature_display=(value_json.temp_max|string
+      ~ '' °C''), spread_display=(value_json.cell_delta_mv|string ~ '' mV''), balancing_display=(''Balancing'' if
+      value_json.balancing else ''Idle''), state_label=value_json.state, problem=value_json.problem, alarm_text=value_json.alarm_text,
+      cells=value_json.cells, balancing_cells=value_json.balancing_cells) | to_json }}'
+  - name: BLE shadow pack 3 SOC
+    unique_id: ble_shadow_pack3_soc
+    default_entity_id: sensor.ble_shadow_pack3_soc
+    unit_of_measurement: '%'
+    device_class: battery
+    state_topic: seplos_ble_shadow/pack3/state
+    value_template: '{{ value_json.soc }}'
+    json_attributes_topic: seplos_ble_shadow/pack3/state
+    expire_after: 90
+    availability_topic: seplos_ble_shadow/status
+    json_attributes_template: '{{ dict(power_display=(value_json.power|string ~ '' W''), temperature_display=(value_json.temp_max|string
+      ~ '' °C''), spread_display=(value_json.cell_delta_mv|string ~ '' mV''), balancing_display=(''Balancing'' if
+      value_json.balancing else ''Idle''), state_label=value_json.state, problem=value_json.problem, alarm_text=value_json.alarm_text,
+      cells=value_json.cells, balancing_cells=value_json.balancing_cells) | to_json }}'
+  - name: BLE shadow pack 4 SOC
+    unique_id: ble_shadow_pack4_soc
+    default_entity_id: sensor.ble_shadow_pack4_soc
+    unit_of_measurement: '%'
+    device_class: battery
+    state_topic: seplos_ble_shadow/pack4/state
+    value_template: '{{ value_json.soc }}'
+    json_attributes_topic: seplos_ble_shadow/pack4/state
+    expire_after: 90
+    availability_topic: seplos_ble_shadow/status
+    json_attributes_template: '{{ dict(power_display=(value_json.power|string ~ '' W''), temperature_display=(value_json.temp_max|string
+      ~ '' °C''), spread_display=(value_json.cell_delta_mv|string ~ '' mV''), balancing_display=(''Balancing'' if
+      value_json.balancing else ''Idle''), state_label=value_json.state, problem=value_json.problem, alarm_text=value_json.alarm_text,
+      cells=value_json.cells, balancing_cells=value_json.balancing_cells) | to_json }}'

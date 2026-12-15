@@ -1,4 +1,8 @@
-# Compare three readings
+# Dashboard examples
+
+[Demo](demo/README.md) includes USB, Bluetooth, E-Linter and Unified views.
+
+## Compare three readings
 
 ![USB, Bluetooth and E-Linter side by side](sources.png)
 

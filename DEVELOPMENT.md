@@ -1,0 +1,47 @@
+# Development
+
+## Run with Compose
+
+Open the selected app directory, copy `.env.example` to a private `.env`, and follow the corresponding standalone guide for device permissions or storage, then run `docker compose up -d --build`.
+The included Compose files set the non-root user explicitly.
+Keep the same MQTT broker when switching between installation methods to preserve discovery IDs.
+
+**Run one primary producer per feed.**
+The Bluetooth app defaults to shadow with separate non-retained topics and no discovery.
+It can run beside the USB reader in that mode.
+Stop the old reader before handing over a USB cable or redirecting a logger.
+USB and primary Bluetooth share retained topics and discovery IDs even though their MQTT client IDs differ.
+For parallel tests use a separate broker and simulated inputs.
+
+## Maintain the packages
+
+The canonical readers live in [seplos-v3-passive-mqtt](https://github.com/mneveroff/seplos-v3-passive-mqtt), [seplos-v3-ble](https://github.com/mneveroff/seplos-v3-ble) and [elinter-local](https://github.com/mneveroff/elinter-local).
+Keep the four checkouts side by side.
+Change reader code and run reader tests upstream, then commit the change there.
+Edit the common launcher at the root of this repository.
+Each app owns its own config, translations and guide.
+
+Run `python3 sync.py` to refresh the generated files from the three local reader commits.
+The script copies an explicit set of files, adapts the standalone Dockerfile and Compose user, and includes the shared launcher in all three build contexts.
+It imports no history, private configuration or logs.
+Review the diff and run the checks before committing.
+
+```sh
+python3 sync.py --check
+python3 -m unittest discover -v  # needs PyYAML
+```
+
+The [image workflow](.github/workflows/images.yml) builds for ARM64 and AMD64 on manual dispatch or a matching version tag such as `v0.1.3`.
+All config versions must match the tag.
+The workflow keeps OCI archives as private Actions artifacts for seven days without pushing to a registry.
+
+To check the full path from synthetic reports to MQTT, run this from the repository root.
+The tests use an isolated loopback broker and a pseudo-terminal without mounting any host devices or data.
+
+```sh
+for app in seplos elinter seplos_ble; do
+  docker build -t "test-$app" "$app"
+  docker run --rm -i --network none "test-$app" python3 - "$app" < ci/smoke.py
+done
+docker run --rm -i --network none test-seplos_ble python3 - < ci/check_ble.py
+```

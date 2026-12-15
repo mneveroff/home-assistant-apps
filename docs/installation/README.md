@@ -1,4 +1,4 @@
-# Installing the energy apps
+# Installing Home Assistant apps
 
 These screenshots show Home Assistant OS local apps, version 0.1.2.
 The first three views come from repeat installs with temporary app slugs.
