@@ -2,7 +2,7 @@
 
 | App | Description |
 | --- | --- |
-| [E-Linter Local for Sunsynk](docs/installation/elinter.md) | Monitor Sunsynk through an E-Linter Ethernet logger without a Modbus adapter. |
+| [E-Linter Local for Sunsynk](docs/installation/elinter.md) | Monitor Sunsynk through an E-Linter logger over Ethernet or Wi-Fi without a Modbus adapter. |
 | [Seplos V3 Bluetooth](docs/installation/seplos_ble.md) | Read a battery stack over Bluetooth. |
 | [Seplos V3 USB (RS485)](docs/installation/seplos.md) | Monitor a battery stack through a USB-to-RS485 cable. |
 

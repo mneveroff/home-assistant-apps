@@ -5,6 +5,10 @@
 Check the [logger compatibility and network guide](https://github.com/mneveroff/sunsynk-elinter-local) first.
 This app receives E-Linter reports on TCP 51100 without a Modbus adapter.
 
+The AEMT-0005-01 was tested over Ethernet and 2.4 GHz Wi-Fi. The Wi-Fi-only stick is unverified.
+
+Choose Ethernet or Wi-Fi on the logger. The app uses the same settings for both. If you switch, check the new connection’s MAC and IP addresses and update any DNS or firewall rules tied to the old ones.
+
 ## First run
 
 1. Set the inverter’s IANA time zone, for example `Europe/London`.
