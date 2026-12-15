@@ -1,0 +1,61 @@
+views:
+- title: Sources
+  path: sources
+  cards:
+  - type: entities
+    title: USB · Seplos
+    entities:
+    - icon: mdi:battery
+      entity: sensor.battery_soc
+      name: Charge
+    - icon: mdi:flash
+      entity: sensor.battery_power
+      name: Power (+ charge)
+    - icon: mdi:sine-wave
+      entity: sensor.battery_voltage
+      name: Voltage
+    - icon: mdi:layers
+      entity: sensor.battery_packs_online
+      name: Reporting packs
+    - icon: mdi:arrow-expand-vertical
+      entity: sensor.battery_cell_delta_max_mv
+      name: Cell spread
+    show_header_toggle: false
+  - type: entities
+    title: Bluetooth · Shadow
+    entities:
+    - icon: mdi:battery
+      entity: sensor.ble_shadow_soc
+      name: Charge
+    - icon: mdi:flash
+      entity: sensor.ble_shadow_power
+      name: Power (+ charge)
+    - icon: mdi:sine-wave
+      entity: sensor.ble_shadow_voltage
+      name: Voltage
+    - icon: mdi:layers
+      entity: sensor.ble_shadow_packs_reporting
+      name: Reporting packs
+    - icon: mdi:arrow-expand-vertical
+      entity: sensor.ble_shadow_cell_delta_max_mv
+      name: Cell spread
+    show_header_toggle: false
+  - type: entities
+    title: Inverter · E-Linter
+    entities:
+    - icon: mdi:battery
+      entity: sensor.sunsynk_battery_soc
+      name: Charge
+    - icon: mdi:flash
+      entity: sensor.sunsynk_battery_power
+      name: Power (+ discharge)
+    - icon: mdi:sine-wave
+      entity: sensor.sunsynk_battery_voltage
+      name: Voltage
+    - icon: mdi:home
+      entity: sensor.sunsynk_load_power
+      name: House load
+    - icon: mdi:solar-power
+      entity: sensor.sunsynk_pv_power
+      name: Solar
+    show_header_toggle: false

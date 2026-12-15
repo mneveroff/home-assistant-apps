@@ -1,7 +1,7 @@
 configuration:
   device:
     name: Battery USB adapter
-    description: Choose the RS485 cable connected to the stack. Prefer a stable by-id path.
+    description: Choose the battery cable by its stable by-id path. Compare the list before and after connecting it. A CH340 label alone is inconclusive. Avoid Zigbee and Thread radios.
   packs:
     name: Number of battery packs
     description: Auto listens for complete reports. Choose a count to expect consecutive addresses starting at 1.

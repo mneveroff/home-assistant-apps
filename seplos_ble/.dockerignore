@@ -3,3 +3,5 @@
 !seplos_ble.py
 !seplos_mqtt.py
 !bridge.py
+!setup_ui.py
+!picker.py

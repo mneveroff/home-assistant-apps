@@ -39,7 +39,7 @@ def export(app, repo, files, check):
 def export_ble(check):
     # Reuse the same discovery IDs, units and payload decoder as the wired app.
     folder = ROOT / "seplos_ble"
-    for name, repo in [("seplos_ble.py", "seplos-v3-ble"), ("LICENSE", "seplos-v3-ble"),
+    for name, repo in [("picker.py", "seplos-v3-ble"), ("seplos_ble.py", "seplos-v3-ble"), ("LICENSE", "seplos-v3-ble"),
                        ("seplos_mqtt.py", "seplos-v3-passive-mqtt"), ("launch.py", None)]:
         data = (subprocess.check_output(["git", "-C", ROOT.parent / repo, "show", "HEAD:" + name])
                 if repo else (ROOT / name).read_bytes())

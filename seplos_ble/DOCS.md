@@ -8,7 +8,7 @@ Only Modbus read requests are sent to the BMS. There are no battery control enti
 ## First run
 
 1. Enable the MQTT integration and start a broker. Install this app and leave automatic start off.
-2. Identify the master in the Seplos phone app. Disconnect the phone. Enter the exact Bluetooth name in Configuration. It can contain a serial number. Keep it out of screenshots and backups shared with others.
+2. Disconnect the phone. Start with a blank name and choose **Open Web UI → Scan nearby devices**. Confirm the master against the Seplos app. FFF0 can match unrelated devices. Use **Copy name**, paste into Configuration, save and restart. You can also scan while configured without clearing the name. Connected stacks may stop advertising. If necessary, enter the exact name manually. It can contain a serial number. Keep it out of screenshots and backups shared with others.
 3. Leave **Publishing mode** on **shadow**. Select the known pack count or use auto for discovery. Set the battery model, a 15 second update interval and a 90 second stale timeout. The mode, name and MQTT settings apply on restart.
 4. Leave external broker settings empty for Supervisor discovery. Only use a trusted local network for unencrypted MQTT.
 5. Start and check Logs for consecutive fresh reports. In MQTT, listen to `seplos_ble_shadow/#`. Shadow sends non-retained state and availability without Home Assistant discovery. Existing USB entities continue to use their original source.

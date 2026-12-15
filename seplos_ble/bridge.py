@@ -173,5 +173,8 @@ class Bridge:
 
 
 if __name__ == "__main__":
+    if os.getenv("HA_PICKER") == "1":
+        import setup_ui
+        setup_ui.start()
     logging.getLogger("bleak").setLevel(logging.CRITICAL)
     asyncio.run(Bridge(os.getenv("MODE", "shadow")).run())

@@ -29,6 +29,8 @@ def broker(options):
 
 
 def settings(options, script):
+    if script == "bridge.py" and not (options.get("device_name") or "").strip():
+        return {"HA_PICKER": "1", "SEPLOS_NAME": ""}
     mqtt = broker(options)
     env = {"MQTT_HOST": mqtt["host"], "MQTT_PORT": str(mqtt["port"]),
            "MQTT_USER": mqtt.get("username") or "", "MQTT_PASS": mqtt.get("password") or "",
@@ -42,9 +44,7 @@ def settings(options, script):
                    PACK_MODEL=options["pack_model"], PUBLISH_INTERVAL=str(options["publish_interval"]))
     elif script == "bridge.py":
         target = (options.get("device_name") or "").strip()
-        if not target:
-            raise SystemExit("Enter the exact Bluetooth device name.")
-        env.update(SEPLOS_NAME=target, MODE=options["mode"], PACKS=str(options["packs"]),
+        env.update(HA_PICKER="1", SEPLOS_NAME=target, MODE=options["mode"], PACKS=str(options["packs"]),
                    PACK_MODEL=options["pack_model"], PUBLISH_INTERVAL=str(options["publish_interval"]))
     elif script == "elinter_local.py":
         try:

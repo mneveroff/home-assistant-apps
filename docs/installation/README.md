@@ -22,3 +22,12 @@ Select any screenshot to enlarge it.
 - **E-Linter** — Check the time zone and [logger routing](../../elinter/DOCS.md). Stop any previous publisher before handover. Wait for both `sunsynk/settings/availability` and `sunsynk/realtime/availability` to show `online`. Check that measurement timestamps advance.
 
 Enable Start on boot and Watchdog for the apps you intend to keep running once the live checks pass.
+
+## Bluetooth scanner in 0.1.3
+
+Start with an empty name for scan-only setup, or use **Open Web UI** while the reader runs.
+Select **Scan nearby devices**, verify the name against the manufacturer's app and choose **Copy name**.
+Paste into Configuration, save and restart only if you want to change the target.
+The scan does not change the saved device. A connected stack may stop advertising.
+
+![Candidate list with an example name](bluetooth-picker.png)

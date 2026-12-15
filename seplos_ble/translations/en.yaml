@@ -1,7 +1,7 @@
 configuration:
   device_name:
     name: Bluetooth device name
-    description: Enter the exact advertised name shown in the Seplos app. This may contain the serial number. Disconnect the phone first.
+    description: Open Web UI to scan, or enter the exact master name. Leave blank to start in scan-only mode. Names may contain serials.
   mode:
     name: Publishing mode
     description: Shadow publishes only to seplos_ble_shadow without discovery. Primary takes over the existing Seplos entities. Stop the USB publisher before enabling primary.

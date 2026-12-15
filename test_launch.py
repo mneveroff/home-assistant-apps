@@ -66,7 +66,8 @@ class BluetoothTests(unittest.TestCase):
         self.assertNotIn("SERIAL", env)
         self.assertNotIn("SUPERVISOR_TOKEN", env)
 
-    def test_missing_name(self):
+    def test_setup_mode(self):
         options = dict(defaults("seplos_ble"), mqtt_host="broker")
-        with self.assertRaises(SystemExit):
-            launch.settings(options, "bridge.py")
+        env = launch.settings(options, "bridge.py")
+        self.assertEqual(env["SEPLOS_NAME"], "")
+        self.assertEqual(env["HA_PICKER"], "1")

@@ -1,0 +1,36 @@
+mqtt:
+  sensor:
+  - name: BLE shadow soc
+    unique_id: ble_shadow_soc
+    state_topic: seplos_ble_shadow/stack/state
+    value_template: '{{ value_json.soc }}'
+    expire_after: 90
+    availability_topic: seplos_ble_shadow/status
+    unit_of_measurement: '%'
+  - name: BLE shadow power
+    unique_id: ble_shadow_power
+    state_topic: seplos_ble_shadow/stack/state
+    value_template: '{{ value_json.power }}'
+    expire_after: 90
+    availability_topic: seplos_ble_shadow/status
+    unit_of_measurement: W
+  - name: BLE shadow voltage
+    unique_id: ble_shadow_voltage
+    state_topic: seplos_ble_shadow/stack/state
+    value_template: '{{ value_json.voltage }}'
+    expire_after: 90
+    availability_topic: seplos_ble_shadow/status
+    unit_of_measurement: V
+  - name: BLE shadow packs reporting
+    unique_id: ble_shadow_packs_reporting
+    state_topic: seplos_ble_shadow/stack/state
+    value_template: '{{ value_json.packs_reporting }}'
+    expire_after: 90
+    availability_topic: seplos_ble_shadow/status
+  - name: BLE shadow cell delta max mv
+    unique_id: ble_shadow_cell_delta_max_mv
+    state_topic: seplos_ble_shadow/stack/state
+    value_template: '{{ value_json.cell_delta_max_mv }}'
+    expire_after: 90
+    availability_topic: seplos_ble_shadow/status
+    unit_of_measurement: mV

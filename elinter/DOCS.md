@@ -23,6 +23,8 @@ Treat app backups as private.
 
 ## Monitoring
 
+The Log tab reports when MQTT connects, which stream arrived first and when both streams are current. A running process can still be waiting for logger traffic.
+
 The reader publishes separate [MQTT availability and UTC receipt times](https://github.com/mneveroff/elinter-local#monitoring-the-feed) for measurements and settings.
 Use the diagnostic timestamp sensors or subscribe directly.
 After reconnecting, wait for the next report on each stream.

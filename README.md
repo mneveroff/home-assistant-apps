@@ -9,6 +9,10 @@ Each directory builds a single image that can run under Home Assistant Superviso
 | [Seplos V3 Bluetooth MQTT](seplos_ble/DOCS.md) | Local Bluetooth adapter | Shadow comparison or existing Seplos stack and packs |
 | [E-Linter Local](elinter/DOCS.md) | E-Linter logger on local TCP 51100 | Inverter and battery readings |
 
+[Compare the three feeds on one dashboard](examples/README.md)
+
+![Example source comparison](examples/sources.png)
+
 ## Try a local app
 
 [View the installation screenshots for all three apps](docs/installation/README.md).
