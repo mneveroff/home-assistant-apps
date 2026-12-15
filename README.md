@@ -24,6 +24,11 @@ If you need a broker, install **Mosquitto broker** from **Settings → Apps → 
 2. In **Settings → Apps → Install app**, find **Apps by @mneveroff**. Choose an app from the table above and select **Install**.
 3. Follow its linked installation guide, then check the **Log** tab for fresh readings.
 
+## Optional dashboard card
+
+The [Battery Stack Card](https://github.com/mneveroff/battery-stack-card) shows charge, power, temperature and cell voltages from either Seplos app.
+[Install the card through Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mneveroff&repository=battery-stack-card&category=plugin) after setting up the reader.
+
 ## Hardware compatibility
 
 | App | Tested hardware | Community | Share a result |
