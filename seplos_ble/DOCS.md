@@ -1,4 +1,4 @@
-# Seplos V3 Bluetooth MQTT
+# Seplos V3 Bluetooth
 
 One local Bluetooth adapter can monitor a stack without a USB cable.
 Tested with a four-pack Fogstar Energy Stackable 5.12 kWh installation.

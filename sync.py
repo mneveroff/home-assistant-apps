@@ -5,8 +5,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 APPS = {
-    "seplos": ("seplos-v3-passive-mqtt", ["seplos_mqtt.py"]),
-    "elinter": ("elinter-local", ["elinter_local.py", "logger_wire.py", "measurements.py"]),
+    "seplos": ("seplos-v3-rs485", ["seplos_mqtt.py"]),
+    "elinter": ("sunsynk-elinter-local", ["elinter_local.py", "logger_wire.py", "measurements.py"]),
 }
 
 
@@ -40,7 +40,7 @@ def export_ble(check):
     # Reuse the same discovery IDs, units and payload decoder as the wired app.
     folder = ROOT / "seplos_ble"
     for name, repo in [("picker.py", "seplos-v3-ble"), ("seplos_ble.py", "seplos-v3-ble"), ("LICENSE", "seplos-v3-ble"),
-                       ("seplos_mqtt.py", "seplos-v3-passive-mqtt"), ("launch.py", None)]:
+                       ("seplos_mqtt.py", "seplos-v3-rs485"), ("launch.py", None)]:
         data = (subprocess.check_output(["git", "-C", ROOT.parent / repo, "show", "HEAD:" + name])
                 if repo else (ROOT / name).read_bytes())
         path = folder / name

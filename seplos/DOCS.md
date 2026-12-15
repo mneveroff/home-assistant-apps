@@ -1,8 +1,8 @@
-# Seplos V3 Passive MQTT
+# Seplos V3 USB (RS485)
 
 A USB-to-RS485 cable was supplied with the four Fogstar packs used for testing.
 One spare RS485 link port was enough to read the whole stack.
-See the [hardware and compatibility guide](https://github.com/mneveroff/seplos-v3-passive-mqtt#hardware) before connecting a cable.
+See the [hardware and compatibility guide](https://github.com/mneveroff/seplos-v3-rs485#hardware) before connecting a cable.
 
 1. Select the serial adapter connected to the battery stack, preferably by its stable by-id path.
    The selector lists serial devices, including adapters used for other purposes.
@@ -24,7 +24,7 @@ Use one reader per adapter and one Seplos stack per broker.
 
 ## Monitoring
 
-Check [the reporting count, availability and UTC block timestamps](https://github.com/mneveroff/seplos-v3-passive-mqtt#monitoring-the-feed) using MQTT or Home Assistant.
+Check [the reporting count, availability and UTC block timestamps](https://github.com/mneveroff/seplos-v3-rs485#monitoring-the-feed) using MQTT or Home Assistant.
 The optional timestamp entities are disabled by default.
 Set the expected count in your monitoring system, including when automatic discovery is enabled.
 

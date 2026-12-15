@@ -1,8 +1,11 @@
-# Seplos V3 Passive MQTT
+# Seplos V3 USB (RS485)
 
-Monitor a battery stack and individual packs through one USB-to-RS485 cable.
+Read a Seplos V3 battery stack through one USB-to-RS485 cable.
 The app listens to existing link traffic and sends readings to Home Assistant through MQTT discovery.
 Check cell voltages, temperatures and alarms without sending commands to the battery.
 
 Select the battery adapter in Configuration before starting.
 Use a fixed pack count if you need to detect a missing battery from startup.
+
+Tested on four Fogstar Energy Stackable 5.12 kWh batteries.
+The reader requires existing traffic between packs.

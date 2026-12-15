@@ -1,6 +1,7 @@
 # Installing Home Assistant apps
 
 These screenshots show Home Assistant OS local apps, version 0.1.2.
+The app names in the store have since been shortened or clarified.
 The first three views come from repeat installs with temporary app slugs.
 The last view shows each running app.
 Serial numbers are examples and the Bluetooth name is masked.

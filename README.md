@@ -2,9 +2,9 @@
 
 | App | Description |
 | --- | --- |
-| [E-Linter Local](elinter/DOCS.md) | Receive inverter reports from a local E-Linter logger. |
-| [Seplos V3 Bluetooth MQTT](seplos_ble/DOCS.md) | Read a battery stack over Bluetooth. |
-| [Seplos V3 Passive MQTT](seplos/DOCS.md) | Monitor a battery stack through a USB-to-RS485 cable. |
+| [E-Linter Local for Sunsynk](elinter/DOCS.md) | Receive Sunsynk inverter reports from an E-Linter Ethernet logger. |
+| [Seplos V3 Bluetooth](seplos_ble/DOCS.md) | Read a battery stack over Bluetooth. |
+| [Seplos V3 USB (RS485)](seplos/DOCS.md) | Monitor a battery stack through a USB-to-RS485 cable. |
 
 ## Installation
 

@@ -1,6 +1,6 @@
-# E-Linter Local
+# E-Linter Local for Sunsynk
 
-Check the [logger compatibility and network guide](https://github.com/mneveroff/elinter-local) first.
+Check the [logger compatibility and network guide](https://github.com/mneveroff/sunsynk-elinter-local) first.
 This app handles local E-Linter traffic on TCP 51100 only.
 
 1. Set the inverter’s IANA time zone, for example `Europe/London`.
@@ -25,7 +25,7 @@ Treat app backups as private.
 
 The Log tab reports when MQTT connects, which stream arrived first and when both streams are current. A running process can still be waiting for logger traffic.
 
-The reader publishes separate [MQTT availability and UTC receipt times](https://github.com/mneveroff/elinter-local#monitoring-the-feed) for measurements and settings.
+The reader publishes separate [MQTT availability and UTC receipt times](https://github.com/mneveroff/sunsynk-elinter-local#monitoring-the-feed) for measurements and settings.
 Use the diagnostic timestamp sensors or subscribe directly.
 After reconnecting, wait for the next report on each stream.
 Configure alerts outside the app.

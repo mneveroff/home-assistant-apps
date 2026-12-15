@@ -15,7 +15,7 @@ For parallel tests use a separate broker and simulated inputs.
 
 ## Maintain the packages
 
-The canonical readers live in [seplos-v3-passive-mqtt](https://github.com/mneveroff/seplos-v3-passive-mqtt), [seplos-v3-ble](https://github.com/mneveroff/seplos-v3-ble) and [elinter-local](https://github.com/mneveroff/elinter-local).
+The canonical readers live in [seplos-v3-rs485](https://github.com/mneveroff/seplos-v3-rs485), [seplos-v3-ble](https://github.com/mneveroff/seplos-v3-ble) and [sunsynk-elinter-local](https://github.com/mneveroff/sunsynk-elinter-local).
 Keep the four checkouts side by side.
 Change reader code and run reader tests upstream, then commit the change there.
 Edit the common launcher at the root of this repository.

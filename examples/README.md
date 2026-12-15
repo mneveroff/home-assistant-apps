@@ -16,4 +16,4 @@ Positive power means charging for Seplos and discharging for E-Linter.
 3. Check the configuration, reload the corresponding sensors and wait for a fresh sample. They expire after 90 seconds if messages stop.
 4. Use [dashboard.yaml](dashboard.yaml) in a new dashboard or append its view to an existing views list. Adjust entity IDs if they differ on your system.
 
-For detailed product views see the [battery dashboard](https://github.com/mneveroff/seplos-v3-passive-mqtt/tree/main/examples) and [inverter dashboard](https://github.com/mneveroff/elinter-local/tree/main/examples).
+For detailed product views see the [battery dashboard](https://github.com/mneveroff/seplos-v3-rs485/tree/main/examples) and [inverter dashboard](https://github.com/mneveroff/sunsynk-elinter-local/tree/main/examples).

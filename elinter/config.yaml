@@ -1,9 +1,9 @@
-name: E-Linter Local
+name: E-Linter Local for Sunsynk
 version: "0.1.3"
 stage: experimental
 slug: elinter_local
-description: Receive E-Linter logger reports locally and publish inverter sensors over MQTT.
-url: https://github.com/mneveroff/elinter-local
+description: Monitor a Sunsynk inverter locally through an E-Linter Ethernet logger and MQTT discovery. Requires local DNS.
+url: https://github.com/mneveroff/sunsynk-elinter-local
 arch: [aarch64, amd64]
 startup: application
 boot: manual
