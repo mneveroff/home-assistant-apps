@@ -3,6 +3,9 @@
 [![HA apps release](https://img.shields.io/github/v/release/mneveroff/home-assistant-apps?include_prereleases&label=HA%20apps)](https://github.com/mneveroff/home-assistant-apps/releases)
 [![App image builds](https://img.shields.io/github/actions/workflow/status/mneveroff/home-assistant-apps/images.yml?event=push&label=app%20images)](https://github.com/mneveroff/home-assistant-apps/actions/workflows/images.yml)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-mneveroff-ea4aaa)](https://github.com/sponsors/mneveroff)
+
+[![Add the app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps)
 
 | App | Description |
 | --- | --- |
@@ -10,14 +13,14 @@
 | [Seplos V3 Bluetooth](docs/installation/seplos_ble.md) | Read a battery stack over Bluetooth. |
 | [Seplos V3 USB (RS485)](docs/installation/seplos.md) | Monitor a battery stack through a USB-to-RS485 cable. |
 
+If this helped you, you can [sponsor me on GitHub](https://github.com/sponsors/mneveroff) or [buy me a pint](https://neveroff.dev/blog/2024-03-12-stripe-payment-link-file-download-with-email#support-me-directly).
+
 ## Installation
 
 Use **Home Assistant OS** with a running MQTT broker and the [MQTT integration](https://www.home-assistant.io/integrations/mqtt/).
 If you need a broker, install **Mosquitto broker** from **Settings → Apps → Install app**, start it and confirm MQTT under **Settings → Devices & services**.
 
-[![Add the app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps)
-
-1. Click the button and confirm **Add**. To add it manually, open **Settings → Apps → Install app → ⋮ → Repositories**, paste `https://github.com/mneveroff/home-assistant-apps` and select **Add**.
+1. [Add the app repository](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps) and confirm **Add**. To add it manually, open **Settings → Apps → Install app → ⋮ → Repositories**, paste `https://github.com/mneveroff/home-assistant-apps` and select **Add**.
 2. In **Settings → Apps → Install app**, find **Apps by @mneveroff**. Choose an app from the table above and select **Install**.
 3. Follow its linked installation guide, then check the **Log** tab for fresh readings.
 
@@ -25,11 +28,12 @@ If you need a broker, install **Mosquitto broker** from **Settings → Apps → 
 
 | App | Tested hardware | Community | Share a result |
 | --- | --- | --- | --- |
-| [Seplos V3 USB (RS485)](https://github.com/mneveroff/seplos-v3-rs485#community-reports) | Four Fogstar Energy Stackable 5.12 kWh packs | [Discussion](https://community.home-assistant.io/t/1039835) | [Report hardware](https://github.com/mneveroff/seplos-v3-rs485/issues/new?template=compatibility.yml) |
-| [Seplos V3 Bluetooth](https://github.com/mneveroff/seplos-v3-ble#community-reports) | Four Fogstar Energy Stackable 5.12 kWh packs | [Discussion](https://community.home-assistant.io/t/1039835) | [Report hardware](https://github.com/mneveroff/seplos-v3-ble/issues/new?template=compatibility.yml) |
-| [E-Linter Local for Sunsynk](https://github.com/mneveroff/sunsynk-elinter-local#community-reports) | Sunsynk SYNK-5K-SG04LP1 with AEMT-0005-01 over Ethernet and Wi-Fi | [Discussion](https://community.home-assistant.io/t/1039837) | [Report hardware](https://github.com/mneveroff/sunsynk-elinter-local/issues/new?template=compatibility.yml) |
+| [Seplos V3 USB (RS485)](https://github.com/mneveroff/seplos-v3-rs485#community-reports) | Four Fogstar Energy Stackable 5.12 kWh packs | [Discussion](https://community.home-assistant.io/t/1039835) | [Report hardware](https://github.com/mneveroff/home-assistant-apps/issues/new?template=seplos-usb.yml) |
+| [Seplos V3 Bluetooth](https://github.com/mneveroff/seplos-v3-ble#community-reports) | Four Fogstar Energy Stackable 5.12 kWh packs | [Discussion](https://community.home-assistant.io/t/1039835) | [Report hardware](https://github.com/mneveroff/home-assistant-apps/issues/new?template=seplos-ble.yml) |
+| [E-Linter Local for Sunsynk](https://github.com/mneveroff/sunsynk-elinter-local#community-reports) | Sunsynk SYNK-5K-SG04LP1 with AEMT-0005-01 over Ethernet and Wi-Fi | [Discussion](https://community.home-assistant.io/t/1039837) | [Report hardware](https://github.com/mneveroff/home-assistant-apps/issues/new?template=elinter.yml) |
 
-Each app links to its own table of independent reports.
+[All hardware reports](https://github.com/mneveroff/home-assistant-apps/issues?q=is%3Aissue%20label%3Acompatibility) go into one queue, including standalone installations.
+Select an app above to see its reviewed results.
 Partial results help too.
 
 [Examples](examples/README.md) · [Docker and development](DEVELOPMENT.md) · [Support](SUPPORT.md)

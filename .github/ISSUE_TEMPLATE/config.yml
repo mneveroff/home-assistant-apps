@@ -1,11 +1,1 @@
 blank_issues_enabled: true
-contact_links:
-- name: Seplos V3 USB (RS485) compatibility report
-  url: https://github.com/mneveroff/seplos-v3-rs485/issues/new?template=compatibility.yml
-  about: Share which hardware worked and which readings you received.
-- name: Seplos V3 Bluetooth compatibility report
-  url: https://github.com/mneveroff/seplos-v3-ble/issues/new?template=compatibility.yml
-  about: Share which hardware worked and which readings you received.
-- name: E-Linter Local for Sunsynk compatibility report
-  url: https://github.com/mneveroff/sunsynk-elinter-local/issues/new?template=compatibility.yml
-  about: Share which hardware worked and which readings you received.
