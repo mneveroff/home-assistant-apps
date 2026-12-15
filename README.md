@@ -7,13 +7,13 @@
 
 [![Add the app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps)
 
-| App | Description |
-| --- | --- |
-| [E-Linter Local for Sunsynk](docs/installation/elinter.md) | Monitor Sunsynk through an E-Linter logger over Ethernet or Wi-Fi without a Modbus adapter. |
-| [Seplos V3 Bluetooth](docs/installation/seplos_ble.md) | Read a battery stack over Bluetooth. |
-| [Seplos V3 USB (RS485)](docs/installation/seplos.md) | Monitor a battery stack through a USB-to-RS485 cable. |
+| App repository | Description | Installation |
+| --- | --- | --- |
+| [E-Linter Local for Sunsynk](https://github.com/mneveroff/sunsynk-elinter-local) | Monitor Sunsynk through an E-Linter logger over Ethernet or Wi-Fi without a Modbus adapter. | [Guide with screenshots](docs/installation/elinter.md) |
+| [Seplos V3 Bluetooth](https://github.com/mneveroff/seplos-v3-ble) | Read a battery stack over Bluetooth. | [Guide with screenshots](docs/installation/seplos_ble.md) |
+| [Seplos V3 USB (RS485)](https://github.com/mneveroff/seplos-v3-rs485) | Monitor a battery stack through a USB-to-RS485 cable. | [Guide with screenshots](docs/installation/seplos.md) |
 
-If this helped you, you can [sponsor me on GitHub](https://github.com/sponsors/mneveroff) or [buy me a pint](https://neveroff.dev/blog/2024-03-12-stripe-payment-link-file-download-with-email#support-me-directly).
+If this helped you, you can [sponsor me on GitHub](https://github.com/sponsors/mneveroff) or [buy me a pint](https://donate.stripe.com/dR6fZJ5Tu4yA2pq145).
 
 ## Installation
 
@@ -21,8 +21,8 @@ Use **Home Assistant OS** with a running MQTT broker and the [MQTT integration](
 If you need a broker, install **Mosquitto broker** from **Settings → Apps → Install app**, start it and confirm MQTT under **Settings → Devices & services**.
 
 1. [Add the app repository](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps) and confirm **Add**. To add it manually, open **Settings → Apps → Install app → ⋮ → Repositories**, paste `https://github.com/mneveroff/home-assistant-apps` and select **Add**.
-2. In **Settings → Apps → Install app**, find **Apps by @mneveroff**. Choose an app from the table above and select **Install**.
-3. Follow its linked installation guide, then check the **Log** tab for fresh readings.
+2. In **Settings → Apps → Install app**, find **Apps by @mneveroff**. Choose the app you want and select **Install**.
+3. Follow its guide in the table above, then check the **Log** tab for fresh readings.
 
 ## Optional dashboard card
 
