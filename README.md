@@ -20,9 +20,11 @@ If this helped you, you can [sponsor me on GitHub](https://github.com/sponsors/m
 
 ## Home Assistant integrations
 
-[**E-Linter Direct**](https://github.com/mneveroff/sunsynk-elinter-local) reads a Sunsynk inverter through its stock logger.
+[**E-Linter Direct**](https://github.com/mneveroff/sunsynk-elinter-local) monitors a Sunsynk inverter through its stock logger.
+You can also choose which settings to control, including charging times, power limits and target SOC.
 [Install it from Marketplace by link](https://github.com/mneveroff/sunsynk-elinter-local#installation).
 It needs no extra wiring, MQTT broker or DNS changes.
+[Python and Docker](https://github.com/mneveroff/sunsynk-elinter-local/blob/main/docs/standalone.md) use the same driver outside Home Assistant.
 
 Already using the E-Linter Local app?
 [Move to Direct](docs/installation/elinter.md).

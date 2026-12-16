@@ -1,7 +1,9 @@
 # E-Linter Direct
 
-For new installations, [install E-Linter Direct](https://github.com/mneveroff/sunsynk-elinter-local/blob/main/docs/install/README.md).
+[Install E-Linter Direct](https://github.com/mneveroff/sunsynk-elinter-local/blob/main/docs/install/README.md).
 It reads your logger over the local network without MQTT or DNS changes.
+[Optional controls](https://github.com/mneveroff/sunsynk-elinter-local/blob/main/docs/controls.md) are off by default.
+For standalone use, see [Python and Docker](https://github.com/mneveroff/sunsynk-elinter-local/blob/main/docs/standalone.md).
 
 ![E-Linter Direct setup](https://raw.githubusercontent.com/mneveroff/sunsynk-elinter-local/main/docs/install/form.png)
 

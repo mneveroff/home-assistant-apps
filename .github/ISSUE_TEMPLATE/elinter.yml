@@ -14,6 +14,7 @@ body:
     label: Which reader did you try?
     options:
     - E-Linter Direct (Home Assistant integration)
+    - E-Linter Direct (Python or Docker)
     - E-Linter Local (legacy MQTT app or Docker)
   validations:
     required: true
@@ -52,7 +53,7 @@ body:
   id: version
   attributes:
     label: Installation method and version
-    description: Include Home Assistant Core and reader versions. Say whether you used Marketplace, HACS, a manual installation or the old receiver.
+    description: Include Home Assistant Core and reader versions. Say whether you used Marketplace, HACS, a manual installation, Python, Docker or the old receiver.
   validations:
     required: true
 - type: dropdown
@@ -69,6 +70,6 @@ body:
   id: observations
   attributes:
     label: What did you see?
-    description: Did setup finish? Which profile did you choose? Did Last report advance? Include any missing readings and how the signs and units compare with the display.
+    description: Did setup finish? Which profile did you choose? Did Last report advance? If you used a control, include its name and whether the inverter confirmed it. You do not need to change a setting to file a report.
   validations:
     required: true
