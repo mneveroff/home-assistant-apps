@@ -14,7 +14,7 @@
 | [Seplos V3 Bluetooth](https://github.com/mneveroff/seplos-v3-ble) | Read a battery stack over Bluetooth. | [![Open Seplos V3 Bluetooth in Home Assistant](https://my.home-assistant.io/badges/supervisor_app.svg)](https://my.home-assistant.io/redirect/supervisor_app/?app=b7fb3282_seplos_v3_ble&repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps)<br>[Guide with screenshots](docs/installation/seplos_ble.md) |
 | [Seplos V3 USB (RS485)](https://github.com/mneveroff/seplos-v3-rs485) | Monitor a battery stack through a USB-to-RS485 cable. | [![Open Seplos V3 USB (RS485) in Home Assistant](https://my.home-assistant.io/badges/supervisor_app.svg)](https://my.home-assistant.io/redirect/supervisor_app/?app=b7fb3282_seplos_v3_passive_mqtt&repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps)<br>[Guide with screenshots](docs/installation/seplos.md) |
 
-[App setup](#installation) · [Integrations](#home-assistant-integrations) · [Dashboard cards](#dashboard-cards) · [Hardware compatibility](#hardware-compatibility)
+[App setup](#installation) · [Integrations](#home-assistant-integrations) · [Dashboard cards](#dashboard-cards) · [Screenshots](#apps-and-integration-in-home-assistant) · [Hardware compatibility](#hardware-compatibility)
 
 If this helped you, you can [sponsor me on GitHub](https://github.com/sponsors/mneveroff) or [buy me a pint](https://donate.stripe.com/dR6fZJ5Tu4yA2pq145).
 
@@ -43,7 +43,15 @@ Already using the E-Linter Local app?
 The card finds the default pack sensors from Seplos USB or Seplos Bluetooth in primary mode.
 For other battery integrations, select your sensors in the card editor.
 
-![Battery Stack Card showing four packs with sample readings](https://raw.githubusercontent.com/mneveroff/battery-stack-card/v0.1.1/docs/overview.png)
+[<img src="https://raw.githubusercontent.com/mneveroff/battery-stack-card/v0.1.1/docs/overview.png" alt="Battery Stack Card comparing four packs with sample readings" width="650">](https://github.com/mneveroff/battery-stack-card)
+
+## Apps and integration in Home Assistant
+
+Select a screenshot to see the full example with simulated readings.
+
+| [Seplos Bluetooth](https://github.com/mneveroff/seplos-v3-ble) | [Seplos USB](https://github.com/mneveroff/seplos-v3-rs485) | [E-Linter Direct](https://github.com/mneveroff/sunsynk-elinter-local) |
+| --- | --- | --- |
+| [<img src="https://raw.githubusercontent.com/mneveroff/seplos-v3-ble/1f4d4f387ccf3aba2d848fa8a06253b38e806f7b/docs/picker.png" width="210" alt="Find a battery stack over Bluetooth">](https://github.com/mneveroff/seplos-v3-ble#from-scan-to-pack-readings) | [<img src="https://raw.githubusercontent.com/mneveroff/seplos-v3-rs485/bb4f88434040112b859fc0bfd5306d2615b76ea2/docs/stack-sensors.png" width="210" alt="View all four packs as one battery over USB">](https://github.com/mneveroff/seplos-v3-rs485#stack-and-pack-readings) | [<img src="https://raw.githubusercontent.com/mneveroff/sunsynk-elinter-local/df02203766d81e63bfd624c126083529c2ca1bf6/docs/install/device-controls.png" width="210" alt="Choose which Sunsynk timer settings to control">](https://github.com/mneveroff/sunsynk-elinter-local#optional-controls) |
 
 ## Installation
 
