@@ -1,6 +1,6 @@
 # Seplos V3 Bluetooth
 
-[Step-by-step installation with screenshots](https://github.com/mneveroff/home-assistant-apps/blob/main/docs/installation/seplos_ble.md)
+[Step-by-step installation with screenshots](https://github.com/mneveroff/seplos-v3-ble/blob/main/docs/install/README.md)
 
 One local Bluetooth adapter can monitor a stack without a USB cable.
 Tested with a four-pack Fogstar Energy Stackable 5.12 kWh installation.
@@ -48,6 +48,11 @@ Read every 15 seconds and mark data unavailable after 90 seconds without a compl
 Use at least twice the update interval and at least two seconds per expected pack for the timeout.
 Allow at least 32 seconds with automatic detection.
 
+## Dashboard
+
+[Install Battery Stack Card or use the full YAML dashboard](https://github.com/mneveroff/seplos-v3-ble#home-assistant-dashboard).
+For shadow mode, [add the Bluetooth MQTT sensors and view](https://github.com/mneveroff/seplos-v3-ble/tree/main/examples#shadow-dashboard).
+
 ## MQTT and support
 
 Leave the external host, username and password blank to use Supervisor MQTT.
@@ -59,3 +64,5 @@ Shadow mode intentionally skips discovery.
 Released under the MIT License.
 [Report an issue](https://github.com/mneveroff/home-assistant-apps/issues) with the app version and redacted logs.
 Remove device names, serial numbers, addresses and credentials before sharing.
+
+[Report hardware compatibility](https://github.com/mneveroff/home-assistant-apps/issues/new?template=seplos-ble.yml) · [Reader and examples](https://github.com/mneveroff/seplos-v3-ble)

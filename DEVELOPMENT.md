@@ -59,3 +59,32 @@ docker run --rm -i --network none test-seplos_ble python3 - < ci/check_ble.py
 Edit the square SVG masters in [artwork](artwork). Run `npm ci --ignore-scripts` in that directory, then `npm run build` and `npm test`.
 The renderer outlines [Inter](https://rsms.me/inter/) lettering for the horizontal SVGs and writes the store assets to each app folder.
 The transparent PNGs use a white badge for contrast on light and dark themes. Icons are 128 × 128 and logos are 250 × 100.
+
+## Documentation map
+
+Use the [catalogue](README.md) to choose a product and open its installer.
+Keep detailed instructions in one place and link to them from the other pages.
+
+| Page | What belongs there |
+| --- | --- |
+| GitHub About and topics | Product name, connection type, hardware keywords and purpose. Link to the relevant discussion when one exists. |
+| Product README | Requirements, install button, first reading, dashboard choices, tested compatibility and support links. |
+| [USB guide](https://github.com/mneveroff/seplos-v3-rs485/tree/main/docs/install), [Bluetooth guide](https://github.com/mneveroff/seplos-v3-ble/tree/main/docs/install) and [Direct guide](https://github.com/mneveroff/sunsynk-elinter-local/tree/main/docs/install) | Illustrated installation, manual fallback and verification. Keep the old app guide URLs as links to these pages. |
+| [Battery Stack Card](https://github.com/mneveroff/battery-stack-card#installation) | Marketplace and manual installation, editor, automatic detection and manual sensor mapping. |
+| App folder README and DOCS | The store introduction explains when to use the app. The Documentation tab covers settings, recovery and links to setup and dashboards. |
+| [Examples](examples/README.md) | Import steps, combined dashboards, shadow sensors and comparisons. Each reader owns its own examples. |
+| [Issue forms](.github/ISSUE_TEMPLATE) | Hardware reports for all three readers. Each product maintains its reviewed compatibility list. File software bugs against the affected project. |
+| [Support](SUPPORT.md) | Donation options and referral terms. Keep support secondary to installation. |
+
+The Seplos apps share this repository's release and image build badges.
+Direct and the card each use their own release and validation workflow.
+The old E-Linter Local app remains available for existing installations.
+Send new users to Direct.
+
+### Check the documentation
+
+Run `python3 check_docs.py` with all four product repositories next to this checkout.
+The USB repository owns the shared three-view battery dashboard and Modbus example.
+Direct owns the combined inverter and battery dashboard.
+Keep the copies in the other repositories for existing download links.
+Update them from the owner when the check reports a difference.

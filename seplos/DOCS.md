@@ -1,6 +1,6 @@
 # Seplos V3 USB (RS485)
 
-[Step-by-step installation with screenshots](https://github.com/mneveroff/home-assistant-apps/blob/main/docs/installation/seplos.md)
+[Step-by-step installation with screenshots](https://github.com/mneveroff/seplos-v3-rs485/blob/main/docs/install/README.md)
 
 A USB-to-RS485 cable was supplied with the four Fogstar packs used for testing.
 One spare RS485 link port was enough to read the whole stack.
@@ -29,7 +29,7 @@ Use one reader per adapter and one Seplos stack per broker.
 
 ## Monitoring
 
-Check [the reporting count, availability and UTC block timestamps](https://github.com/mneveroff/seplos-v3-rs485#monitoring-the-feed) using MQTT or Home Assistant.
+Check [the reporting count, availability and UTC block timestamps](https://github.com/mneveroff/seplos-v3-rs485/blob/main/docs/reader.md#monitoring-the-feed) using MQTT or Home Assistant.
 The optional timestamp entities are disabled by default.
 Set the expected count in your monitoring system, including when automatic discovery is enabled.
 
@@ -39,6 +39,10 @@ Use the selected USB serial path for **Battery USB adapter**, **4** for **Number
 The update interval controls publication frequency in seconds.
 For example, publish every 10 seconds and mark a pack unavailable after 60 seconds without fresh reports.
 Keep the timeout longer than the update interval.
+
+## Dashboard
+
+[Install Battery Stack Card or use the full YAML dashboard](https://github.com/mneveroff/seplos-v3-rs485#home-assistant-dashboard).
 
 ## MQTT and support
 
@@ -50,3 +54,5 @@ If no entities appear, check the MQTT integration, broker and app log.
 Released under the MIT License.
 [Report an issue](https://github.com/mneveroff/home-assistant-apps/issues) with the app version and redacted logs.
 Remove device names, serial numbers, addresses and credentials before sharing.
+
+[Report hardware compatibility](https://github.com/mneveroff/home-assistant-apps/issues/new?template=seplos-usb.yml) · [Reader and examples](https://github.com/mneveroff/seplos-v3-rs485)
